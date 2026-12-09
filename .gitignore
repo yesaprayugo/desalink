@@ -1,0 +1,25 @@
+# Dependensi & hasil build
+node_modules/
+node_modules
+dist/
+dist
+build/
+coverage/
+
+# Variabel lingkungan (rahasia)
+.env
+.env.local
+.env.*
+.env*.local
+!.env.example
+
+# File internal yang tidak disertakan di repositori
+.aistudio/
+public/assets/aistudio/
+metadata.json
+
+# Sistem operasi & log
+.DS_Store
+*.log
+
+.vercel

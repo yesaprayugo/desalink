@@ -145,24 +145,6 @@ desalink/
    cp .env.example .env.local
    ```
 
-   Lalu isi `.env.local` dengan konfigurasi proyek Supabase dan Midtrans milik Anda sendiri:
-   ```env
-   # Konfigurasi Frontend (Vite)
-   VITE_SUPABASE_URL=https://your-project-id.supabase.co
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-   VITE_MIDTRANS_CLIENT_KEY=your_midtrans_client_key
-   VITE_MIDTRANS_IS_PRODUCTION=false
-   VITE_APP_URL=http://localhost:3000
-
-   # Konfigurasi Backend Serverless (JANGAN pernah diekspos ke frontend/publik)
-   SUPABASE_URL=https://your-project-id.supabase.co
-   SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
-   MIDTRANS_SERVER_KEY=your_midtrans_server_key
-   MIDTRANS_IS_PRODUCTION=false
-   ```
-
-   > **Catatan Keamanan:** Jangan pernah mengunggah file `.env.local`, `SUPABASE_SERVICE_ROLE_KEY`, maupun `MIDTRANS_SERVER_KEY` ke repositori publik.
-
 4. **Migrasi Database di Supabase**
 
    Buka **Supabase Dashboard → SQL Editor**, lalu jalankan skrip SQL berikut secara berurutan:

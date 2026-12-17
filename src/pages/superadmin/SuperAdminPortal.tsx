@@ -257,19 +257,11 @@ export function SuperAdminPortal() {
   return (
     <DesktopSidebarLayout
       roleLabel="Super Admin"
-      subtitle="Pengelola Platform Desalink"
+      subtitle="Pengelola Platform DesaLink"
       navItems={navItems}
       pageTitle={pageTitle}
-      headerAction={
-        <button
-          type="button"
-          onClick={openCreateVillage}
-          className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-2xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary/90"
-        >
-          <Plus className="h-4 w-4" />
-          Tambah Desa Mitra
-        </button>
-      }
+      accountPlacement="header"
+      headerAccountSubtitle="Pengelola Platform DesaLink"
     >
       {loading ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Building2, Globe, Truck, Home } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { DemoAccountsSection } from '../components/DemoAccountsSection';
 
 export function PortalLoginPage() {
   const portals = [
@@ -91,6 +92,8 @@ export function PortalLoginPage() {
               </Link>
             ))}
           </div>
+
+          <DemoAccountsSection />
 
           <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-outline-variant pt-5 text-xs text-on-surface-muted sm:flex-row">
             <Link

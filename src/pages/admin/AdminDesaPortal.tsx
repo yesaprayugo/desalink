@@ -471,24 +471,18 @@ export function AdminDesaPortal() {
   const guardSuspended = (element: React.ReactNode) =>
     isVillageSuspended ? <Navigate to="/admin/langganan" replace /> : element;
 
+  const adminRoleSubtitle = /^desa\b/i.test(villageName)
+    ? `Admin ${villageName}`
+    : `Admin Desa ${villageName}`;
+
   return (
     <DesktopSidebarLayout
       roleLabel="Admin Desa"
       subtitle={villageName}
       navItems={navItems}
       pageTitle={pageTitleMap[location.pathname] || `Dashboard ${villageName}`}
-      headerAction={
-        !isVillageSuspended ? (
-          <button
-            type="button"
-            onClick={() => setAddWargaOpen(true)}
-            className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-2xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary/90"
-          >
-            <UserPlus className="h-4 w-4" />
-            Tambah Warga
-          </button>
-        ) : undefined
-      }
+      accountPlacement="header"
+      headerAccountSubtitle={adminRoleSubtitle}
     >
       {!loading && urgentVillageInvoice && location.pathname !== '/admin/langganan' && (
         <div

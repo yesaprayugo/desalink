@@ -3,7 +3,6 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
   Bell,
-  ChevronDown,
   Clock,
   History,
   Home,
@@ -32,37 +31,25 @@ interface WargaLayoutProps {
   children: React.ReactNode;
 }
 
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'WG';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
-}
-
 export function WargaLayout({
   residentName,
   villageName,
   notifications = [],
   children,
 }: WargaLayoutProps) {
-  const { profile, signOut } = useAuth();
+  const { signOut } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
   const notifRef = useRef<HTMLDivElement | null>(null);
-  const accountRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleOutsideClick = (ev: MouseEvent) => {
       if (notifRef.current && !notifRef.current.contains(ev.target as Node)) {
         setNotifOpen(false);
-      }
-      if (accountRef.current && !accountRef.current.contains(ev.target as Node)) {
-        setAccountMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleOutsideClick);
@@ -71,7 +58,6 @@ export function WargaLayout({
 
   const handleLogout = async () => {
     setMobileMenuOpen(false);
-    setAccountMenuOpen(false);
     await signOut();
     showToast('Berhasil keluar', 'Sesi Anda telah ditutup.');
     navigate('/login');
@@ -101,69 +87,14 @@ export function WargaLayout({
               className="hidden h-7 w-px bg-emerald-900/10 md:block"
             />
 
-            {/* Citizen Name & Village Dropdown (Desktop) */}
-            <div ref={accountRef} className="relative hidden md:block">
-              <button
-                type="button"
-                onClick={() => {
-                  setAccountMenuOpen((v) => !v);
-                  setNotifOpen(false);
-                }}
-                className="group flex items-center gap-1.5 rounded-xl px-2 py-1 text-left transition hover:bg-[#F4F7F5]"
-              >
-                <div className="min-w-0">
-                  <p className="max-w-[160px] truncate font-display text-sm font-bold leading-tight text-[#0B1F17]">
-                    {residentName}
-                  </p>
-                  <p className="max-w-[160px] truncate text-[11px] font-medium text-[#5A7065]">
-                    {villageName}
-                  </p>
-                </div>
-                <ChevronDown
-                  className={`h-4 w-4 text-[#5A7065] transition ${
-                    accountMenuOpen ? 'rotate-180 text-[#0E5A36]' : ''
-                  }`}
-                />
-              </button>
-
-              {accountMenuOpen && (
-                <div className="absolute left-0 mt-2 w-60 rounded-2xl border border-emerald-900/10 bg-white p-2 shadow-elevated">
-                  <div className="rounded-xl bg-[#F4F7F5] px-3 py-2.5">
-                    <p className="truncate font-display text-xs font-bold text-[#0B1F17]">
-                      {residentName}
-                    </p>
-                    <p className="truncate text-[11px] text-[#5A7065]">
-                      {profile?.email || villageName}
-                    </p>
-                  </div>
-                  <div className="mt-1.5 space-y-0.5">
-                    <Link
-                      to="/warga/profil"
-                      onClick={() => setAccountMenuOpen(false)}
-                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-[#0B1F17] transition hover:bg-[#F4F7F5]"
-                    >
-                      <User className="h-3.5 w-3.5 text-[#0E5A36]" />
-                      Profil &amp; Lokasi Rumah
-                    </Link>
-                    <Link
-                      to="/warga/riwayat"
-                      onClick={() => setAccountMenuOpen(false)}
-                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-[#0B1F17] transition hover:bg-[#F4F7F5]"
-                    >
-                      <History className="h-3.5 w-3.5 text-[#0E5A36]" />
-                      Riwayat Pembayaran &amp; Angkut
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-red-700 transition hover:bg-red-50"
-                    >
-                      <LogOut className="h-3.5 w-3.5" />
-                      Keluar Akun
-                    </button>
-                  </div>
-                </div>
-              )}
+            {/* Citizen Name & Village Info (Desktop — static info only) */}
+            <div className="hidden min-w-0 md:block">
+              <p className="max-w-[180px] truncate font-display text-sm font-bold leading-tight text-[#0B1F17]">
+                {residentName}
+              </p>
+              <p className="max-w-[180px] truncate text-[11px] font-medium text-[#5A7065]">
+                {villageName}
+              </p>
             </div>
           </div>
 
@@ -191,16 +122,13 @@ export function WargaLayout({
             ))}
           </nav>
 
-          {/* RIGHT: Notification Bell + Avatar + Keluar (Desktop) / Bell + Hamburger (Mobile) */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* RIGHT: Notification Bell + Keluar (Desktop) / Bell + Hamburger (Mobile) */}
+          <div className="flex items-center gap-2 sm:gap-3">
             {/* Notification Bell with Red Counter Badge */}
             <div ref={notifRef} className="relative">
               <button
                 type="button"
-                onClick={() => {
-                  setNotifOpen((v) => !v);
-                  setAccountMenuOpen(false);
-                }}
+                onClick={() => setNotifOpen((v) => !v)}
                 aria-label="Notifikasi warga"
                 className="relative flex h-10 w-10 items-center justify-center rounded-full text-[#1F352B] transition hover:bg-[#F4F7F5]"
               >
@@ -266,15 +194,6 @@ export function WargaLayout({
               )}
             </div>
 
-            {/* User Profile Avatar (Desktop) */}
-            <Link
-              to="/warga/profil"
-              title={`Profil ${residentName}`}
-              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#0E5A36]/15 bg-[#EAF5EE] font-display text-xs font-extrabold text-[#0E5A36] transition hover:border-[#0E5A36] md:inline-flex"
-            >
-              {getInitials(residentName)}
-            </Link>
-
             {/* Rounded Pill Outline Keluar Button (Desktop) */}
             <button
               type="button"
@@ -304,16 +223,11 @@ export function WargaLayout({
         {/* Mobile Slide-Down Drawer Menu (< 768px) */}
         {mobileMenuOpen && (
           <div className="border-t border-emerald-900/10 bg-white px-4 pb-4 pt-3 shadow-elevated md:hidden">
-            <div className="flex items-center gap-3 rounded-2xl bg-[#F4F7F5] p-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E5A36] font-display text-xs font-extrabold text-white">
-                {getInitials(residentName)}
-              </div>
-              <div className="min-w-0">
-                <p className="truncate font-display text-sm font-bold text-[#0B1F17]">
-                  {residentName}
-                </p>
-                <p className="truncate text-xs text-[#5A7065]">{villageName}</p>
-              </div>
+            <div className="rounded-2xl bg-[#F4F7F5] px-3.5 py-3">
+              <p className="truncate font-display text-sm font-bold text-[#0B1F17]">
+                {residentName}
+              </p>
+              <p className="truncate text-xs text-[#5A7065]">{villageName}</p>
             </div>
 
             <div className="mt-3 space-y-1">

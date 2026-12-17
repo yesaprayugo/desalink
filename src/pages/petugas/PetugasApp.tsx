@@ -213,6 +213,13 @@ export function PetugasApp() {
           lat: t.customer.latitude!,
           lng: t.customer.longitude!,
           color: t.pinColor,
+          paymentStatus: t.unpaidBill ? 'unpaid' : 'paid',
+          pickupStatus:
+            t.todayPickup?.status === 'picked_up'
+              ? 'picked_up'
+              : t.todayPickup?.status === 'skipped'
+              ? 'skipped'
+              : 'pending',
           label: t.customer.full_name || 'Warga',
           sublabel: `${t.customer.address} · ${t.statusLabel}`,
         })),

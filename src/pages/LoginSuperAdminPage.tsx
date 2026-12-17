@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Globe, Lock } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { DemoAccountsSection } from '../components/DemoAccountsSection';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -13,6 +14,8 @@ export function LoginSuperAdminPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
+  const isSubmitting = loading || demoLoading;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,7 +37,7 @@ export function LoginSuperAdminPage() {
 
   return (
     <div className="flex min-h-screen flex-col justify-center bg-surface-deep px-4 py-10 text-on-surface-deep">
-      <div className="mx-auto w-full max-w-md">
+      <div className="mx-auto w-full max-w-lg">
         <div className="flex items-center justify-between gap-3">
           <Link
             to="/"
@@ -108,13 +111,23 @@ export function LoginSuperAdminPage() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={isSubmitting}
               className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-on-primary transition hover:bg-primary/90 disabled:opacity-60"
             >
               <Lock className="h-4 w-4 text-lime" />
-              {loading ? 'Memverifikasi...' : 'Masuk Dasbor Super Admin'}
+              {isSubmitting ? 'Memverifikasi...' : 'Masuk Dasbor Super Admin'}
             </button>
           </form>
+
+          <DemoAccountsSection
+            currentRole="super_admin"
+            disabled={loading}
+            onFillCredentials={(demoEmail, demoPassword) => {
+              setEmail(demoEmail);
+              setPassword(demoPassword);
+            }}
+            onLoadingChange={setDemoLoading}
+          />
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-outline-variant pt-4 text-xs text-on-surface-muted">
             <Link to="/admin/login" className="font-semibold text-primary hover:underline">

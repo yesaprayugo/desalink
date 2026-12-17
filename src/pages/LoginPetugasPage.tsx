@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, LogIn, Truck } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { DemoAccountsSection } from '../components/DemoAccountsSection';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -13,6 +14,8 @@ export function LoginPetugasPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
+  const isSubmitting = loading || demoLoading;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,7 +37,7 @@ export function LoginPetugasPage() {
 
   return (
     <div className="flex min-h-screen flex-col justify-center bg-mint px-4 py-10">
-      <div className="mx-auto w-full max-w-md">
+      <div className="mx-auto w-full max-w-lg">
         <Link
           to="/"
           className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary hover:underline"
@@ -105,13 +108,23 @@ export function LoginPetugasPage() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={isSubmitting}
               className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-lime px-6 py-3 text-sm font-extrabold text-on-lime shadow-sm transition hover:brightness-95 disabled:opacity-60"
             >
               <LogIn className="h-4 w-4" />
-              {loading ? 'Memverifikasi...' : 'Masuk Aplikasi Petugas'}
+              {isSubmitting ? 'Memverifikasi...' : 'Masuk Aplikasi Petugas'}
             </button>
           </form>
+
+          <DemoAccountsSection
+            currentRole="petugas"
+            disabled={loading}
+            onFillCredentials={(demoEmail, demoPassword) => {
+              setEmail(demoEmail);
+              setPassword(demoPassword);
+            }}
+            onLoadingChange={setDemoLoading}
+          />
 
           <div className="mt-6 space-y-3 border-t border-outline-variant pt-4 text-center text-xs text-on-surface-muted">
             <p>Akun petugas dibuatkan oleh Admin Desa masing-masing.</p>

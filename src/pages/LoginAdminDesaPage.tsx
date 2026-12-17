@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Building2, LogIn } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { DemoAccountsSection } from '../components/DemoAccountsSection';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -13,6 +14,8 @@ export function LoginAdminDesaPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
+  const isSubmitting = loading || demoLoading;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,7 +37,7 @@ export function LoginAdminDesaPage() {
 
   return (
     <div className="flex min-h-screen flex-col justify-center bg-gradient-to-br from-[#0F3D2E] via-[#134B39] to-[#08241B] px-4 py-10">
-      <div className="mx-auto w-full max-w-md">
+      <div className="mx-auto w-full max-w-lg">
         <div className="flex items-center justify-between gap-3">
           <Link
             to="/"
@@ -108,13 +111,23 @@ export function LoginAdminDesaPage() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={isSubmitting}
               className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-on-primary transition hover:bg-primary/90 disabled:opacity-60"
             >
               <LogIn className="h-4 w-4 text-lime" />
-              {loading ? 'Memverifikasi...' : 'Masuk Portal Admin Desa'}
+              {isSubmitting ? 'Memverifikasi...' : 'Masuk Portal Admin Desa'}
             </button>
           </form>
+
+          <DemoAccountsSection
+            currentRole="admin_desa"
+            disabled={loading}
+            onFillCredentials={(demoEmail, demoPassword) => {
+              setEmail(demoEmail);
+              setPassword(demoPassword);
+            }}
+            onLoadingChange={setDemoLoading}
+          />
 
           <div className="mt-6 space-y-3 border-t border-outline-variant pt-4 text-center text-xs text-on-surface-muted">
             <p>

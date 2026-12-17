@@ -91,6 +91,30 @@
   transform: rotate(-45deg) scale(1.14);
 }
 
+.desalink-dual-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 48px;
+  cursor: pointer;
+  transform-origin: 50% 95%;
+  filter: drop-shadow(0 4px 6px rgba(2, 33, 22, 0.34));
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.desalink-dual-pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.desalink-dual-pin:hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 6px 10px rgba(2, 33, 22, 0.42));
+}
+
 .leaflet-container {
   font-family: var(--font-sans);
   z-index: 1;

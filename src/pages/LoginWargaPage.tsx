@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, LogIn } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { DemoAccountsSection } from '../components/DemoAccountsSection';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -13,6 +14,8 @@ export function LoginWargaPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
+  const isSubmitting = loading || demoLoading;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,7 +37,7 @@ export function LoginWargaPage() {
 
   return (
     <div className="flex min-h-screen flex-col justify-center bg-mint px-4 py-10">
-      <div className="mx-auto w-full max-w-md">
+      <div className="mx-auto w-full max-w-lg">
         <Link
           to="/"
           className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary hover:underline"
@@ -96,13 +99,23 @@ export function LoginWargaPage() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={isSubmitting}
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition hover:bg-primary/90 disabled:opacity-60"
             >
               <LogIn className="h-4 w-4" />
-              {loading ? 'Memverifikasi...' : 'Masuk ke Aplikasi Warga'}
+              {isSubmitting ? 'Memverifikasi...' : 'Masuk ke Aplikasi Warga'}
             </button>
           </form>
+
+          <DemoAccountsSection
+            currentRole="warga"
+            disabled={loading}
+            onFillCredentials={(demoEmail, demoPassword) => {
+              setEmail(demoEmail);
+              setPassword(demoPassword);
+            }}
+            onLoadingChange={setDemoLoading}
+          />
 
           <div className="mt-6 space-y-3 border-t border-outline-variant pt-5 text-center text-sm">
             <p className="text-on-surface-muted">

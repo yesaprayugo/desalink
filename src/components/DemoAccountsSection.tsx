@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Building2, Globe, Home, Loader2, Sparkles, Truck } from 'lucide-react';
 import { getHomePathForRole, useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { DEMO_ACCOUNTS, type DemoAccount } from '../lib/demoAccounts';
+import type { DemoAccount } from '../lib/demoAccounts';
 import type { UserRole } from '../types/database';
 
 interface DemoAccountsSectionProps {
@@ -12,6 +12,8 @@ interface DemoAccountsSectionProps {
   onFillCredentials?: (email: string, password: string) => void;
   onLoadingChange?: (loading: boolean) => void;
 }
+
+const DEMO_ACCOUNTS_ENABLED = __DESALINK_DEMO_ACCOUNTS_ENABLED__;
 
 const ROLE_VISUALS: Record<
   UserRole,
@@ -45,6 +47,22 @@ export function DemoAccountsSection({
   const { signIn } = useAuth();
   const { showToast } = useToast();
   const [activeRole, setActiveRole] = useState<UserRole | null>(null);
+  const [accounts, setAccounts] = useState<DemoAccount[]>([]);
+
+  useEffect(() => {
+    if (!DEMO_ACCOUNTS_ENABLED) return;
+    let active = true;
+    // Dimuat dinamis agar kredensial demo tidak masuk bundle production
+    // ketika fitur demo dimatikan (default).
+    import('../lib/demoAccounts')
+      .then((mod) => {
+        if (active) setAccounts(mod.DEMO_ACCOUNTS);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const isBusy = disabled || activeRole !== null;
 
@@ -56,7 +74,10 @@ export function DemoAccountsSection({
     onLoadingChange?.(true);
 
     try {
-      const userProfile = await signIn(account.email, account.password, [account.role]);
+      const userProfile = await signIn(account.email, account.password, [account.role], {
+        isDemo: true,
+        demoLabel: account.buttonLabel,
+      });
       showToast(account.welcomeTitle, account.welcomeMessage(userProfile.full_name));
       navigate(getHomePathForRole(userProfile.role));
     } catch (err) {
@@ -70,6 +91,8 @@ export function DemoAccountsSection({
       onLoadingChange?.(false);
     }
   };
+
+  if (!DEMO_ACCOUNTS_ENABLED) return null;
 
   return (
     <section
@@ -93,7 +116,7 @@ export function DemoAccountsSection({
       </p>
 
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {DEMO_ACCOUNTS.map((account) => {
+        {accounts.map((account) => {
           const visual = ROLE_VISUALS[account.role];
           const isCurrent = currentRole === account.role;
           const isLoadingThis = activeRole === account.role;

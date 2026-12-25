@@ -1143,8 +1143,6 @@ export function AdminDesaPortal() {
               <AdminBillingSection
                 villageId={villageId}
                 villageName={villageName}
-                adminUserId={profile?.id || ''}
-                adminName={profile?.full_name || 'Admin Desa'}
                 bills={bills}
                 defaultTariffAmount={tariffs[0]?.amount ?? 25000}
                 onRefresh={loadAll}

@@ -678,6 +678,12 @@ export async function fetchVillagePayments(villageId: string): Promise<Payment[]
     .order('paid_at', { ascending: false });
   if (error) throw new Error(error.message);
 
+  // Data terurut terbaru dulu, jadi yang tersisa di map adalah pembayaran pertama.
+  // Pembayaran lain untuk tagihan yang sama berarti kelebihan bayar.
+  const firstPaymentByBill = new Map(
+    (data || []).map((row: Record<string, unknown>) => [row.bill_id, row.id])
+  );
+
   return (data || []).map((row: Record<string, unknown>) => {
     const billObj = Array.isArray(row.bills)
       ? row.bills[0]
@@ -710,6 +716,7 @@ export async function fetchVillagePayments(villageId: string): Promise<Payment[]
       month: billObj?.month as number | undefined,
       year: billObj?.year as number | undefined,
       customer_name: (custProf?.full_name as string | undefined) || 'Warga',
+      is_excess: firstPaymentByBill.get(row.bill_id) !== row.id,
       recorded_by_name:
         (recProf?.full_name as string | undefined) ||
         (row.method === 'online' ? 'Midtrans Online' : 'Petugas Desa'),
@@ -718,37 +725,17 @@ export async function fetchVillagePayments(villageId: string): Promise<Payment[]
 }
 
 export async function recordCashPayment(input: {
-  village_id: string;
   bill_id: string;
   amount: number;
-  recorded_by: string;
-  recorded_by_name?: string;
 }): Promise<Payment> {
   const client = requireSupabase();
-  const txCode = `DSL-CASH-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`;
-
-  const { data, error } = await client
-    .from('payments')
-    .insert({
-      village_id: input.village_id,
-      bill_id: input.bill_id,
-      method: 'cash',
-      amount: input.amount,
-      admin_fee: 0,
-      transaction_code: txCode,
-      recorded_by: input.recorded_by,
-      paid_at: new Date().toISOString(),
-    })
-    .select()
-    .single();
+  // Pencatat, desa, dan nominal ditentukan database; amount hanya untuk memastikan
+  // nominal di layar masih sama dengan tagihan terbaru.
+  const { data, error } = await client.rpc('record_cash_payment', {
+    p_bill_id: input.bill_id,
+    p_expected_amount: input.amount,
+  });
   if (error) throw new Error(error.message);
-
-  const { error: updErr } = await client
-    .from('bills')
-    .update({ status: 'paid' })
-    .eq('id', input.bill_id);
-  if (updErr) throw new Error(updErr.message);
-
   return data as Payment;
 }
 

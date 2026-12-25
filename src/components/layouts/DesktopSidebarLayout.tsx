@@ -4,6 +4,8 @@ import { LogOut, Menu, User, X } from 'lucide-react';
 import { useAuth, getLoginPathForRole } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { BrandLogo } from '../BrandLogo';
+import { LogoutConfirmModal } from '../auth/LogoutConfirmModal';
+import { getActiveDemoLoginState } from '../../utils/authSession';
 
 export interface SidebarNavItem {
   to: string;
@@ -38,12 +40,25 @@ export function DesktopSidebarLayout({
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
-  const handleSignOut = async () => {
+  const requestSignOut = () => {
+    setDrawerOpen(false);
+    setLogoutModalOpen(true);
+  };
+
+  const handleConfirmSignOut = async () => {
+    setLoggingOut(true);
     const redirectPath = getLoginPathForRole(profile?.role);
-    await signOut();
-    showToast('Keluar berhasil', 'Sesi Anda telah diakhiri dengan aman.');
-    navigate(redirectPath);
+    try {
+      await signOut();
+      setLogoutModalOpen(false);
+      showToast('Sesi telah berakhir', 'Anda telah keluar dari akun dan sesi berhasil dibersihkan.');
+      navigate(redirectPath, { replace: true });
+    } finally {
+      setLoggingOut(false);
+    }
   };
 
   const renderNav = (onClickItem?: () => void) => (
@@ -102,11 +117,11 @@ export function DesktopSidebarLayout({
             </div>
             <button
               type="button"
-              onClick={handleSignOut}
+              onClick={requestSignOut}
               className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-outline-variant bg-surface px-4 text-sm font-semibold text-on-surface transition hover:border-status-danger-text hover:bg-status-danger-bg hover:text-status-danger-text"
             >
               <LogOut className="h-4 w-4" />
-              Keluar
+              Logout
             </button>
           </div>
         )}
@@ -152,11 +167,11 @@ export function DesktopSidebarLayout({
               <div className="border-t border-outline-variant p-4">
                 <button
                   type="button"
-                  onClick={handleSignOut}
+                  onClick={requestSignOut}
                   className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-outline-variant text-sm font-semibold text-status-danger-text hover:bg-status-danger-bg"
                 >
                   <LogOut className="h-4 w-4" />
-                  Keluar
+                  Logout
                 </button>
               </div>
             )}
@@ -218,11 +233,11 @@ export function DesktopSidebarLayout({
 
               <button
                 type="button"
-                onClick={handleSignOut}
+                onClick={requestSignOut}
                 className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-2xl border border-outline-variant bg-surface px-3.5 text-sm font-semibold text-on-surface transition hover:border-status-danger-text hover:bg-status-danger-bg hover:text-status-danger-text"
               >
                 <LogOut className="h-4 w-4" />
-                Keluar
+                Logout
               </button>
             </div>
           ) : (
@@ -232,6 +247,15 @@ export function DesktopSidebarLayout({
 
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
+
+      <LogoutConfirmModal
+        open={logoutModalOpen}
+        loading={loggingOut}
+        userName={profile?.full_name}
+        demoLabel={getActiveDemoLoginState()?.label}
+        onCancel={() => setLogoutModalOpen(false)}
+        onConfirm={handleConfirmSignOut}
+      />
     </div>
   );
 }

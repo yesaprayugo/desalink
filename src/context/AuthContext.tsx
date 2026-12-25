@@ -1,11 +1,26 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { requireSupabase, supabase } from '../lib/supabase';
 import type { Profile, UserRole } from '../types/database';
+import {
+  clearAllAuthSessionData,
+  markDemoLoginState,
+  syncAuthSessionToCookies,
+} from '../utils/authSession';
+
+export interface SignInOptions {
+  isDemo?: boolean;
+  demoLabel?: string;
+}
 
 interface AuthContextValue {
   profile: Profile | null;
   loading: boolean;
-  signIn: (email: string, password: string, allowedRoles?: UserRole[]) => Promise<Profile>;
+  signIn: (
+    email: string,
+    password: string,
+    allowedRoles?: UserRole[],
+    options?: SignInOptions
+  ) => Promise<Profile>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -78,12 +93,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setProfile(null);
       return;
     }
-    const { data } = await supabase.auth.getUser();
-    if (!data.user) {
+    const { data: userRes } = await supabase.auth.getUser();
+    if (!userRes.user) {
+      clearAllAuthSessionData();
       setProfile(null);
       return;
     }
-    const loaded = await loadSupabaseProfile(data.user.id, data.user.email || undefined);
+    const loaded = await loadSupabaseProfile(userRes.user.id, userRes.user.email || undefined);
+    if (loaded) {
+      syncAuthSessionToCookies({
+        userId: loaded.id,
+        role: loaded.role,
+        email: loaded.email,
+      });
+    }
     setProfile(loaded);
   }, [loadSupabaseProfile]);
 
@@ -103,8 +126,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             data.session.user.id,
             data.session.user.email || undefined
           );
-          if (active) setProfile(loaded);
+          if (!active) return;
+          if (loaded) {
+            syncAuthSessionToCookies({
+              userId: loaded.id,
+              role: loaded.role,
+              email: loaded.email,
+            });
+          }
+          setProfile(loaded);
         } else if (active) {
+          clearAllAuthSessionData();
           setProfile(null);
         }
       })
@@ -112,15 +144,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (active) setLoading(false);
       });
 
-    const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (!active) return;
       if (session?.user) {
         const loaded = await loadSupabaseProfile(
           session.user.id,
           session.user.email || undefined
         );
-        if (active) setProfile(loaded);
+        if (!active) return;
+        if (loaded) {
+          syncAuthSessionToCookies({
+            userId: loaded.id,
+            role: loaded.role,
+            email: loaded.email,
+          });
+        }
+        setProfile(loaded);
       } else if (active) {
+        if (event === 'SIGNED_OUT') {
+          clearAllAuthSessionData();
+        }
         setProfile(null);
       }
       if (active) setLoading(false);
@@ -133,7 +176,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [loadSupabaseProfile]);
 
   const signIn = useCallback(
-    async (email: string, password: string, allowedRoles?: UserRole[]): Promise<Profile> => {
+    async (
+      email: string,
+      password: string,
+      allowedRoles?: UserRole[],
+      options?: SignInOptions
+    ): Promise<Profile> => {
       const client = requireSupabase();
       const normalizedEmail = email.trim().toLowerCase();
 
@@ -149,11 +197,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const loaded = await loadSupabaseProfile(data.user.id, data.user.email || undefined);
       if (!loaded) {
         await client.auth.signOut();
+        clearAllAuthSessionData();
         throw new Error('Profil akun belum terdaftar di tabel profiles DesaLink.');
       }
 
       if (allowedRoles && !allowedRoles.includes(loaded.role)) {
         await client.auth.signOut();
+        clearAllAuthSessionData();
         const roleLabelMap: Record<UserRole, string> = {
           super_admin: 'Super Admin',
           admin_desa: 'Admin Desa',
@@ -166,6 +216,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         );
       }
 
+      syncAuthSessionToCookies({
+        userId: loaded.id,
+        role: loaded.role,
+        email: loaded.email,
+      });
+
+      if (options?.isDemo) {
+        markDemoLoginState({
+          email: loaded.email || normalizedEmail,
+          role: loaded.role,
+          label: options.demoLabel || loaded.full_name,
+        });
+      }
+
       setProfile(loaded);
       return loaded;
     },
@@ -173,10 +237,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const signOut = useCallback(async () => {
-    if (supabase) {
-      await supabase.auth.signOut();
+    try {
+      if (supabase) {
+        await supabase.auth.signOut();
+      }
+    } finally {
+      clearAllAuthSessionData();
+      setProfile(null);
     }
-    setProfile(null);
   }, []);
 
   return (

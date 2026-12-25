@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { getActiveDemoLoginState } from '../../utils/authSession';
+import { LogoutConfirmModal } from '../auth/LogoutConfirmModal';
 import { BrandLogo } from '../BrandLogo';
 
 export interface MobileNavTab {
@@ -27,14 +29,23 @@ export function MobileBottomNavLayout({
   logoutRedirect,
   children,
 }: MobileBottomNavLayoutProps) {
-  const { signOut } = useAuth();
+  const { profile, signOut } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
-  const handleLogout = async () => {
-    await signOut();
-    showToast('Berhasil keluar', 'Sesi Anda telah ditutup.');
-    navigate(logoutRedirect);
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleConfirmLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await signOut();
+      setLogoutModalOpen(false);
+      showToast('Sesi telah berakhir', 'Anda telah keluar dari akun dan sesi berhasil dibersihkan.');
+      navigate(logoutRedirect, { replace: true });
+    } finally {
+      setLoggingOut(false);
+    }
   };
 
   return (
@@ -78,12 +89,12 @@ export function MobileBottomNavLayout({
 
           <button
             type="button"
-            onClick={handleLogout}
-            aria-label="Keluar dari akun"
+            onClick={() => setLogoutModalOpen(true)}
+            aria-label="Logout dari akun"
             className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-outline-variant px-3 text-xs font-semibold text-on-surface hover:border-status-danger-text hover:bg-status-danger-bg hover:text-status-danger-text"
           >
             <LogOut className="h-4 w-4" />
-            <span className="hidden sm:inline">Keluar</span>
+            <span className="hidden sm:inline">Logout</span>
           </button>
         </div>
       </header>
@@ -114,7 +125,7 @@ export function MobileBottomNavLayout({
               {({ isActive }) => (
                 <>
                   <span
-                    className={`flex h-8 w-12 items-center justify-center rounded-xl transition ${
+                    className={`flex h-8 w-12 items-center justify-center rounded-full transition ${
                       isActive ? 'bg-primary/10 text-primary' : ''
                     }`}
                   >
@@ -127,6 +138,15 @@ export function MobileBottomNavLayout({
           ))}
         </div>
       </nav>
+
+      <LogoutConfirmModal
+        open={logoutModalOpen}
+        loading={loggingOut}
+        userName={profile?.full_name}
+        demoLabel={getActiveDemoLoginState()?.label}
+        onCancel={() => setLogoutModalOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </div>
   );
 }

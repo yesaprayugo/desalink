@@ -6,6 +6,7 @@ interface ImportMetaEnv {
   readonly VITE_MIDTRANS_CLIENT_KEY?: string;
   readonly VITE_MIDTRANS_IS_PRODUCTION?: string;
   readonly VITE_APP_URL?: string;
+  readonly VITE_ENABLE_DEMO_ACCOUNTS?: string;
 }
 
 interface ImportMeta {
@@ -33,6 +34,7 @@ export interface MidtransSnapCallbacks {
 }
 
 declare global {
+  const __DESALINK_DEMO_ACCOUNTS_ENABLED__: boolean;
   interface Window {
     snap?: {
       pay: (snapToken: string, callbacks?: MidtransSnapCallbacks) => void;

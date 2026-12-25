@@ -1,12 +1,18 @@
 -- ============================================================================
--- Seed Data Produksi & Akun Pengujian — DesaLink
+-- Seed Data Produksi & Akun Pengujian Multi-Desa — DesaLink
 -- Jalankan script ini di Supabase SQL Editor SETELAH menjalankan supabase/schema.sql
 --
 -- Kata sandi seluruh akun pengujian default: Password123!
---   1. Super Admin : superadmin@desalink.id        (login via /super-admin/login)
---   2. Admin Desa  : admin.kalisapu@desalink.id    (login via /admin/login)
---   3. Petugas     : petugas.kalisapu@desalink.id  (login via /petugas/login)
---   4. Warga       : warga.kalisapu@desalink.id    (login via /login)
+--   1. Super Admin       : superadmin@desalink.id        (/super-admin/login)
+--   2. Admin Desa        : admin.kalisapu@desalink.id    (/admin/login)
+--                          admin.procot@desalink.id      (/admin/login)
+--                          admin.dukuhwaru@desalink.id   (/admin/login)
+--   3. Petugas Lapangan  : petugas.kalisapu@desalink.id  (/petugas/login)
+--                          petugas.procot@desalink.id    (/petugas/login)
+--                          petugas.dukuhwaru@desalink.id (/petugas/login)
+--   4. Warga / Pelanggan : warga.kalisapu@desalink.id    (/login)
+--                          warga2.kalisapu@desalink.id   (/login)
+--                          warga.procot@desalink.id      (/login)
 -- ============================================================================
 
 BEGIN;
@@ -22,7 +28,8 @@ INSERT INTO public.villages (id, name, district, subscription_status)
 VALUES
   ('11111111-1111-4111-8111-111111111101', 'Desa Kalisapu', 'Kec. Slawi, Kab. Tegal', 'active'),
   ('11111111-1111-4111-8111-111111111102', 'Desa Dukuhwaru', 'Kec. Dukuhwaru, Kab. Tegal', 'active'),
-  ('11111111-1111-4111-8111-111111111103', 'Kel. Mintaragen', 'Kec. Tegal Timur, Kota Tegal', 'active')
+  ('11111111-1111-4111-8111-111111111103', 'Kel. Mintaragen', 'Kec. Tegal Timur, Kota Tegal', 'active'),
+  ('11111111-1111-4111-8111-111111111104', 'Desa Procot', 'Kec. Slawi, Kab. Tegal', 'active')
 ON CONFLICT (id) DO UPDATE
 SET
   name = EXCLUDED.name,
@@ -30,12 +37,19 @@ SET
   subscription_status = EXCLUDED.subscription_status;
 
 -- ----------------------------------------------------------------------------
--- 2. KATEGORI TARIF IURAN DESA KALISAPU
+-- 2. KATEGORI TARIF IURAN PER DESA
 -- ----------------------------------------------------------------------------
 INSERT INTO public.tariffs (id, village_id, name, amount)
 VALUES
+  -- Desa Kalisapu
   ('33333333-3333-4333-8333-333333333301', '11111111-1111-4111-8111-111111111101', 'Rumah Tangga Reguler', 25000),
-  ('33333333-3333-4333-8333-333333333302', '11111111-1111-4111-8111-111111111101', 'Warung / UMKM Desa', 40000)
+  ('33333333-3333-4333-8333-333333333302', '11111111-1111-4111-8111-111111111101', 'Warung / UMKM Desa', 40000),
+  -- Desa Dukuhwaru
+  ('33333333-3333-4333-8333-333333333303', '11111111-1111-4111-8111-111111111102', 'Rumah Tangga Reguler', 20000),
+  ('33333333-3333-4333-8333-333333333304', '11111111-1111-4111-8111-111111111102', 'Toko / Ruko Desa', 35000),
+  -- Desa Procot
+  ('33333333-3333-4333-8333-333333333305', '11111111-1111-4111-8111-111111111104', 'Rumah Tangga Reguler', 25000),
+  ('33333333-3333-4333-8333-333333333306', '11111111-1111-4111-8111-111111111104', 'Usaha / Warung Makan', 45000)
 ON CONFLICT (id) DO UPDATE
 SET
   name = EXCLUDED.name,
@@ -49,15 +63,27 @@ DO $$
 DECLARE
   v_password_hash TEXT := crypt('Password123!', gen_salt('bf'));
   v_kalisapu UUID := '11111111-1111-4111-8111-111111111101';
+  v_dukuhwaru UUID := '11111111-1111-4111-8111-111111111102';
+  v_procot UUID := '11111111-1111-4111-8111-111111111104';
   u RECORD;
 BEGIN
   FOR u IN
     SELECT * FROM (
       VALUES
+        -- Super Admin
         ('22222222-2222-4222-8222-222222222201'::uuid, 'superadmin@desalink.id', 'Super Admin DesaLink', 'super_admin', NULL::uuid, '081234567890'),
+        -- Admin Desa (Kalisapu, Procot, Dukuhwaru)
         ('22222222-2222-4222-8222-222222222202'::uuid, 'admin.kalisapu@desalink.id', 'Ahmad Fauzi (Admin Kalisapu)', 'admin_desa', v_kalisapu, '081398765432'),
+        ('22222222-2222-4222-8222-222222222208'::uuid, 'admin.procot@desalink.id', 'Rina Kusuma (Admin Procot)', 'admin_desa', v_procot, '081398765433'),
+        ('22222222-2222-4222-8222-222222222209'::uuid, 'admin.dukuhwaru@desalink.id', 'Hendra Wijaya (Admin Dukuhwaru)', 'admin_desa', v_dukuhwaru, '081398765434'),
+        -- Petugas Lapangan (Kalisapu, Procot, Dukuhwaru)
         ('22222222-2222-4222-8222-222222222203'::uuid, 'petugas.kalisapu@desalink.id', 'Slamet Riyadi', 'petugas', v_kalisapu, '085211223344'),
+        ('22222222-2222-4222-8222-222222222210'::uuid, 'petugas.procot@desalink.id', 'Agus Setiawan', 'petugas', v_procot, '085211223355'),
+        ('22222222-2222-4222-8222-222222222211'::uuid, 'petugas.dukuhwaru@desalink.id', 'Bambang Sutrisno', 'petugas', v_dukuhwaru, '085211223366'),
+        -- Warga Simulasi & Pelanggan Tambahan
         ('22222222-2222-4222-8222-222222222205'::uuid, 'warga.kalisapu@desalink.id', 'Sari Wulandari', 'warga', v_kalisapu, '085640112233'),
+        ('22222222-2222-4222-8222-222222222212'::uuid, 'warga2.kalisapu@desalink.id', 'Budi Santoso', 'warga', v_kalisapu, '085640112244'),
+        ('22222222-2222-4222-8222-222222222213'::uuid, 'warga.procot@desalink.id', 'Dewi Lestari', 'warga', v_procot, '085640112255'),
         ('22222222-2222-4222-8222-222222222206'::uuid, 'tini.kalisapu@desalink.id', 'Tini Hartini', 'warga', v_kalisapu, '085640223344'),
         ('22222222-2222-4222-8222-222222222207'::uuid, 'wiryo.kalisapu@desalink.id', 'Wiryo Atmodjo', 'warga', v_kalisapu, '085640334455')
     ) AS t(user_id, email, full_name, role, village_id, phone)
@@ -173,7 +199,7 @@ BEGIN
 END $$;
 
 -- ----------------------------------------------------------------------------
--- 4. DATA PELANGGAN WARGA DESA KALISAPU (DENGAN KOORDINAT GPS SLAWI, TEGAL)
+-- 4. DATA PELANGGAN WARGA MULTI-DESA (KOORDINAT GPS SLAWI & DUKUHWARU)
 -- ----------------------------------------------------------------------------
 INSERT INTO public.customers (id, user_id, village_id, tariff_id, address, rt_rw, latitude, longitude, status)
 VALUES
@@ -209,6 +235,28 @@ VALUES
     -6.979800,
     109.137800,
     'active'
+  ),
+  (
+    '44444444-4444-4444-8444-444444444404',
+    '22222222-2222-4222-8222-222222222212',
+    '11111111-1111-4111-8111-111111111101',
+    '33333333-3333-4333-8333-333333333301',
+    'Jl. Anggrek No. 05',
+    'RT 01/RW 03',
+    -6.980600,
+    109.140400,
+    'active'
+  ),
+  (
+    '44444444-4444-4444-8444-444444444405',
+    '22222222-2222-4222-8222-222222222213',
+    '11111111-1111-4111-8111-111111111104',
+    '33333333-3333-4333-8333-333333333305',
+    'Jl. Diponegoro No. 22',
+    'RT 02/RW 01',
+    -6.993500,
+    109.134200,
+    'active'
   )
 ON CONFLICT (id) DO UPDATE
 SET
@@ -220,7 +268,7 @@ SET
   status = EXCLUDED.status;
 
 -- ----------------------------------------------------------------------------
--- 5. JADWAL PENGANGKUTAN RUTIN DESA KALISAPU
+-- 5. JADWAL PENGANGKUTAN RUTIN PER DESA
 -- ----------------------------------------------------------------------------
 INSERT INTO public.schedules (id, village_id, petugas_id, area_name, day_of_week)
 VALUES
@@ -235,8 +283,22 @@ VALUES
     '66666666-6666-4666-8666-666666666602',
     '11111111-1111-4111-8111-111111111101',
     '22222222-2222-4222-8222-222222222203',
-    'RT 01–04 / RW 03 (Blok Flamboyan & Timur)',
+    'RT 01–04 / RW 03 (Blok Flamboyan & Anggrek)',
     'Selasa, Kamis, Sabtu'
+  ),
+  (
+    '66666666-6666-4666-8666-666666666603',
+    '11111111-1111-4111-8111-111111111104',
+    '22222222-2222-4222-8222-222222222210',
+    'RW 01–04 Desa Procot (Jl. Diponegoro & Sekitar)',
+    'Senin, Kamis'
+  ),
+  (
+    '66666666-6666-4666-8666-666666666604',
+    '11111111-1111-4111-8111-111111111102',
+    '22222222-2222-4222-8222-222222222211',
+    'Zona Utara Desa Dukuhwaru',
+    'Selasa, Jumat'
   )
 ON CONFLICT (id) DO UPDATE
 SET
@@ -250,6 +312,7 @@ SET
 DO $$
 DECLARE
   v_kalisapu UUID := '11111111-1111-4111-8111-111111111101';
+  v_procot UUID := '11111111-1111-4111-8111-111111111104';
   v_cur_month INTEGER := EXTRACT(MONTH FROM CURRENT_DATE)::INTEGER;
   v_cur_year INTEGER := EXTRACT(YEAR FROM CURRENT_DATE)::INTEGER;
   v_prev_month INTEGER := EXTRACT(MONTH FROM (CURRENT_DATE - INTERVAL '1 month'))::INTEGER;
@@ -285,7 +348,7 @@ BEGIN
   )
   ON CONFLICT (id) DO NOTHING;
 
-  -- Tagihan menunggak Tini Hartini (Overdue: H-10) untuk demonstrasi pin merah di peta petugas
+  -- Tagihan menunggak Tini Hartini (Overdue: H-10) untuk pin merah di peta petugas
   INSERT INTO public.bills (id, village_id, customer_id, invoice_number, month, year, amount, due_date, status)
   VALUES (
     '77777777-7777-4777-8777-777777777703',
@@ -300,7 +363,7 @@ BEGIN
   )
   ON CONFLICT (id) DO NOTHING;
 
-  -- Tagihan lunas Wiryo Atmodjo (Lunas bulan berjalan) untuk demonstrasi pin hijau di peta petugas
+  -- Tagihan lunas Wiryo Atmodjo (Lunas bulan berjalan) untuk pin hijau di peta petugas
   INSERT INTO public.bills (id, village_id, customer_id, invoice_number, month, year, amount, due_date, status)
   VALUES (
     '77777777-7777-4777-8777-777777777704',
@@ -314,9 +377,39 @@ BEGIN
     'paid'
   )
   ON CONFLICT (id) DO NOTHING;
+
+  -- Tagihan lunas Budi Santoso (Warga Kalisapu 02 — Simulasi status Lunas)
+  INSERT INTO public.bills (id, village_id, customer_id, invoice_number, month, year, amount, due_date, status)
+  VALUES (
+    '77777777-7777-4777-8777-777777777705',
+    v_kalisapu,
+    '44444444-4444-4444-8444-444444444404',
+    format('INV-DSL-%s-%s-0852', v_cur_year, lpad(v_cur_month::text, 2, '0')),
+    v_cur_month,
+    v_cur_year,
+    25000,
+    (CURRENT_DATE + INTERVAL '6 days')::date,
+    'paid'
+  )
+  ON CONFLICT (id) DO NOTHING;
+
+  -- Tagihan belum lunas Dewi Lestari (Warga Desa Procot)
+  INSERT INTO public.bills (id, village_id, customer_id, invoice_number, month, year, amount, due_date, status)
+  VALUES (
+    '77777777-7777-4777-8777-777777777706',
+    v_procot,
+    '44444444-4444-4444-8444-444444444405',
+    format('INV-PRC-%s-%s-0104', v_cur_year, lpad(v_cur_month::text, 2, '0')),
+    v_cur_month,
+    v_cur_year,
+    25000,
+    (CURRENT_DATE + INTERVAL '5 days')::date,
+    'unpaid'
+  )
+  ON CONFLICT (id) DO NOTHING;
 END $$;
 
--- Pembayaran contoh (Sari bulan lalu & Wiryo bulan ini)
+-- Pembayaran contoh (Sari bulan lalu, Wiryo & Budi bulan ini)
 INSERT INTO public.payments (id, village_id, bill_id, method, amount, admin_fee, transaction_code, recorded_by, paid_at)
 VALUES
   (
@@ -340,6 +433,17 @@ VALUES
     'DSL-TRX-90112',
     NULL,
     now() - INTERVAL '2 days'
+  ),
+  (
+    '88888888-8888-4888-8888-888888888803',
+    '11111111-1111-4111-8111-111111111101',
+    '77777777-7777-4777-8777-777777777705',
+    'cash',
+    25000,
+    0,
+    'DSL-TUNAI-90418',
+    '22222222-2222-4222-8222-222222222203',
+    now() - INTERVAL '1 day'
   )
 ON CONFLICT (id) DO NOTHING;
 
@@ -383,6 +487,24 @@ VALUES
     (CURRENT_DATE - INTERVAL '8 days')::date,
     'skipped',
     'Pagar rumah terkunci, kantong sampah belum diletakkan di depan rumah.'
+  ),
+  (
+    '99999999-9999-4999-8999-999999999905',
+    '11111111-1111-4111-8111-111111111101',
+    '44444444-4444-4444-8444-444444444404',
+    '22222222-2222-4222-8222-222222222203',
+    (CURRENT_DATE - INTERVAL '1 day')::date,
+    'picked_up',
+    'Kantong sampah rumah tangga terangkut sesuai rute.'
+  ),
+  (
+    '99999999-9999-4999-8999-999999999906',
+    '11111111-1111-4111-8111-111111111104',
+    '44444444-4444-4444-8444-444444444405',
+    '22222222-2222-4222-8222-222222222210',
+    (CURRENT_DATE - INTERVAL '2 days')::date,
+    'picked_up',
+    'Pengangkutan rutin wilayah RW 01 Desa Procot.'
   )
 ON CONFLICT (id) DO NOTHING;
 

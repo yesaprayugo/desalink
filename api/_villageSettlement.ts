@@ -41,24 +41,13 @@ export async function recordVillageSettlement(
     .from('village_invoices')
     .select('id, village_id, invoice_number, type, amount, billing_period, status, midtrans_order_id');
 
-  if (orderId) {
-    query = query.eq('midtrans_order_id', orderId);
-  } else if (villageInvoiceId) {
-    query = query.eq('id', villageInvoiceId);
-  }
+  // ID tagihan dari custom_field1 Midtrans adalah acuan utama: satu tagihan bisa
+  // punya beberapa order, sedangkan midtrans_order_id hanya menyimpan yang terakhir.
+  query = villageInvoiceId
+    ? query.eq('id', villageInvoiceId)
+    : query.eq('midtrans_order_id', orderId);
 
-  let { data: invoice, error: invError } = await query.maybeSingle();
-
-  // Fallback pencarian by id apabila order_id baru diperbarui / custom_field1 dikirim
-  if (!invError && !invoice && villageInvoiceId) {
-    const byId = await supabaseAdmin
-      .from('village_invoices')
-      .select('id, village_id, invoice_number, type, amount, billing_period, status, midtrans_order_id')
-      .eq('id', villageInvoiceId)
-      .maybeSingle();
-    invoice = byId.data;
-    invError = byId.error;
-  }
+  const { data: invoice, error: invError } = await query.maybeSingle();
 
   if (invError) {
     console.error('[Desalink Village Settlement] Gagal membaca village_invoices:', invError.message);
@@ -91,15 +80,18 @@ export async function recordVillageSettlement(
 
   const now = new Date();
 
-  // 1. Tandai invoice lunas
-  const { error: updateInvErr } = await supabaseAdmin
+  // 1. Tandai invoice lunas. Filter status mencegah webhook & verifikasi yang
+  //    berjalan bersamaan memperpanjang langganan dua kali.
+  const { data: claimed, error: updateInvErr } = await supabaseAdmin
     .from('village_invoices')
     .update({
       status: 'paid',
       paid_at: now.toISOString(),
-      midtrans_order_id: invoice.midtrans_order_id || orderId,
+      midtrans_order_id: orderId,
     })
-    .eq('id', invoice.id);
+    .eq('id', invoice.id)
+    .neq('status', 'paid')
+    .select('id');
 
   if (updateInvErr) {
     console.error('[Desalink Village Settlement] Gagal update village_invoices:', updateInvErr.message);
@@ -108,6 +100,16 @@ export async function recordVillageSettlement(
       orderId,
       statusCode: 500,
       error: 'Gagal memperbarui status tagihan desa.',
+    };
+  }
+
+  if (!claimed || claimed.length === 0) {
+    return {
+      settled: true,
+      duplicate: true,
+      invoiceId: invoice.id,
+      villageId: invoice.village_id,
+      orderId,
     };
   }
 

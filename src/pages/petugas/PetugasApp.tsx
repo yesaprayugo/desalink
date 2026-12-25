@@ -297,11 +297,8 @@ export function PetugasApp() {
     setBusyAction(true);
     try {
       const payment = await recordCashPayment({
-        village_id: villageId,
         bill_id: selectedTask.unpaidBill.id,
         amount: selectedTask.unpaidBill.amount,
-        recorded_by: profile.id,
-        recorded_by_name: profile.full_name,
       });
       setSelectedTask(null);
       setPickupNotes('');

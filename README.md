@@ -109,6 +109,7 @@ desalink/
 │   ├── schema.sql                 # Skema inti tabel, view, fungsi helper, dan kebijakan RLS
 │   ├── supabase_village_billing.sql   # Migrasi sistem langganan & invoice B2B desa mitra
 │   ├── supabase_tariff_management.sql # Migrasi pengelolaan kategori tarif & penyesuaian tagihan
+│   ├── supabase_payment_security.sql  # Migrasi keamanan pembayaran & RLS
 │   └── seed.sql                   # Contoh struktur data awal (opsional untuk pengembangan)
 ├── index.html                     # Entry HTML & pemuatan script Midtrans Snap
 ├── vercel.json                    # Konfigurasi routing SPA dan Serverless API Vercel
@@ -151,6 +152,7 @@ desalink/
    1. `supabase/schema.sql` — membuat seluruh tabel inti, view `bills_with_status`, fungsi helper, dan kebijakan RLS multi-tenant.
    2. `supabase/supabase_village_billing.sql` — menambahkan tabel `village_invoices` dan kolom status langganan B2B desa mitra.
    3. `supabase/supabase_tariff_management.sql` — melengkapi kolom pengelolaan tarif iuran warga dan catatan penyesuaian tagihan.
+   4. `supabase/supabase_payment_security.sql` — mengamankan pencatatan pembayaran dan RLS. Wajib dijalankan sebelum men-deploy kode terbaru.
 
 5. **Jalankan Server Pengembangan Lokal**
 

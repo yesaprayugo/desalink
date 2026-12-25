@@ -163,6 +163,8 @@ export interface Payment {
   invoice_number?: string;
   customer_name?: string;
   recorded_by_name?: string;
+  /** Tagihan ini sudah punya pembayaran lain yang lebih dulu tercatat. */
+  is_excess?: boolean;
   month?: number;
   year?: number;
 }

@@ -31,8 +31,6 @@ import { useToast } from '../../context/ToastContext';
 interface AdminBillingSectionProps {
   villageId: string;
   villageName: string;
-  adminUserId: string;
-  adminName: string;
   bills: BillWithStatus[];
   defaultTariffAmount: number;
   onRefresh: () => Promise<void>;
@@ -42,8 +40,6 @@ interface AdminBillingSectionProps {
 export function AdminBillingSection({
   villageId,
   villageName,
-  adminUserId,
-  adminName,
   bills,
   defaultTariffAmount,
   onRefresh,
@@ -126,11 +122,8 @@ export function AdminBillingSection({
   const handleCashMark = async (bill: BillWithStatus) => {
     try {
       await recordCashPayment({
-        village_id: villageId,
         bill_id: bill.id,
         amount: bill.amount,
-        recorded_by: adminUserId,
-        recorded_by_name: adminName,
       });
       showToast(
         'Pembayaran tunai tercatat',
@@ -493,13 +486,15 @@ export function AdminReportsSection({
   const onlinePct = grandTotal > 0 ? Math.round((onlineTotal / grandTotal) * 100) : 0;
   const cashPct = grandTotal > 0 ? 100 - onlinePct : 0;
 
+  const excessPayments = payments.filter((p) => p.is_excess);
+
   const overdueBills = bills.filter((b) => b.billing_state === 'overdue');
   const overdueTotal = overdueBills.reduce((s, b) => s + b.amount, 0);
 
   const handleExportCsv = () => {
     exportRowsToCsv(
       `laporan-kas-${villageName.toLowerCase().replace(/\s+/g, '-')}.csv`,
-      ['Kode Transaksi', 'No. Invoice', 'Nama Warga', 'Metode', 'Nominal Pokok (Rp)', 'Biaya Admin (Rp)', 'Tanggal Bayar'],
+      ['Kode Transaksi', 'No. Invoice', 'Nama Warga', 'Metode', 'Nominal Pokok (Rp)', 'Biaya Admin (Rp)', 'Tanggal Bayar', 'Catatan'],
       payments.map((p) => [
         p.transaction_code,
         p.invoice_number || '-',
@@ -508,6 +503,7 @@ export function AdminReportsSection({
         p.amount,
         p.admin_fee,
         formatDateId(p.paid_at),
+        p.is_excess ? 'Kelebihan bayar' : '',
       ])
     );
     showToast('Laporan CSV diunduh', 'File rekap pemasukan kas desa tersimpan di perangkat Anda.');
@@ -602,6 +598,28 @@ export function AdminReportsSection({
           </div>
         </div>
       </div>
+
+      {excessPayments.length > 0 && (
+        <div className="rounded-3xl border border-outline-variant bg-status-warning-bg p-6 text-status-warning-text">
+          <h3 className="font-display text-base font-bold">
+            Kelebihan Bayar ({excessPayments.length} transaksi)
+          </h3>
+          <p className="mt-1 text-sm">
+            Tagihan berikut dibayar lebih dari sekali. Uangnya sudah termasuk dalam rekap di atas
+            dan perlu dikembalikan atau diselesaikan dengan warga.
+          </p>
+          <ul className="mt-3 space-y-2 text-sm">
+            {excessPayments.map((p) => (
+              <li key={p.id} className="flex flex-wrap justify-between gap-2">
+                <span>
+                  {p.customer_name} · {p.invoice_number || '-'} · {p.transaction_code}
+                </span>
+                <span className="font-mono font-bold tabular-nums">{formatRupiah(p.amount)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* Daftar Tunggakan & Log Pengangkutan */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

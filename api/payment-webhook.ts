@@ -98,6 +98,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       orderId,
       customBillId: customField1,
       customAdminFee,
+      grossAmount: Number(grossAmount),
     });
 
     if (!result.settled) {
@@ -110,7 +111,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       received: true,
       scope: 'citizen_bill',
       duplicate: result.duplicate || false,
-      already_paid: result.alreadyPaid || false,
+      excess: result.excess || false,
       bill_id: result.billId,
       transaction_code: result.transactionCode,
       status: 'paid',

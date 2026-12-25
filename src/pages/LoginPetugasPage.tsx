@@ -82,7 +82,7 @@ export function LoginPetugasPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="petugas.kalisapu@desalink.id"
+                placeholder="nama@email.com"
                 className="mt-1.5 min-h-[48px] w-full rounded-2xl border border-outline-variant bg-mint/40 px-4 py-3 text-sm text-on-surface focus:border-primary focus:bg-surface"
               />
             </div>

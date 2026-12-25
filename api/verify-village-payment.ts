@@ -101,6 +101,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
     }
 
+    // Order harus dibuat untuk tagihan ini; order milik tagihan lain tidak boleh melunasinya
+    const midtransInvoiceId =
+      typeof statusJson?.custom_field1 === 'string' ? statusJson.custom_field1 : '';
+    const matchesInvoice = midtransInvoiceId
+      ? midtransInvoiceId === invoice.id
+      : invoice.midtrans_order_id === orderId;
+
+    if (!matchesInvoice) {
+      return res.status(403).json({ error: 'Order Midtrans tidak cocok dengan tagihan desa ini.' });
+    }
+
     const transactionStatus = String(statusJson?.transaction_status || '');
     const fraudStatus = String(statusJson?.fraud_status || '');
     const isSettled =

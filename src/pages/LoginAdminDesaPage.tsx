@@ -85,7 +85,7 @@ export function LoginAdminDesaPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin.kalisapu@desalink.id"
+                placeholder="nama@email.com"
                 className="mt-1.5 w-full rounded-2xl border border-outline-variant bg-mint/40 px-4 py-3 text-sm text-on-surface focus:border-primary focus:bg-surface"
               />
             </div>

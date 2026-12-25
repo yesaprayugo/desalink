@@ -2,10 +2,19 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, process.cwd(), 'VITE_');
+  // Akun demo 1-klik hanya aktif saat development, atau bila diaktifkan
+  // secara eksplisit untuk lingkungan demo/staging. Default production: mati,
+  // sehingga kredensial demo tidak ikut ter-bundle.
+  const demoAccountsEnabled =
+    mode !== 'production' || env.VITE_ENABLE_DEMO_ACCOUNTS === 'true';
   return {
+    define: {
+      __DESALINK_DEMO_ACCOUNTS_ENABLED__: JSON.stringify(demoAccountsEnabled),
+    },
     plugins: [
       react(),
       tailwindcss(),

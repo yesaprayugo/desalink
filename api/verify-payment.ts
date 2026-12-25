@@ -86,15 +86,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(403).json({ error: 'Anda tidak memiliki akses ke tagihan ini.' });
     }
 
-    if (bill.status === 'paid') {
-      return res.status(200).json({
-        settled: true,
-        already_paid: true,
-        bill_id: bill.id,
-        order_id: orderId,
-        transaction_status: 'settlement',
-      });
-    }
+    // Tagihan yang sudah lunas tetap diperiksa ke Midtrans: order ini bisa jadi
+    // pembayaran kedua yang uangnya sudah masuk dan harus tercatat.
+    const alreadyPaidResponse = {
+      settled: true,
+      already_paid: true,
+      bill_id: bill.id,
+      order_id: orderId,
+      transaction_status: 'settlement',
+    };
 
     // Verifikasi langsung ke Midtrans Transaction Status API (server-to-server)
     const statusBaseUrl = env.midtransIsProduction
@@ -112,6 +112,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const statusJson = await statusRes.json().catch(() => ({}));
     if (!statusRes.ok) {
+      if (bill.status === 'paid') return res.status(200).json(alreadyPaidResponse);
       return res.status(200).json({
         settled: false,
         bill_id: bill.id,
@@ -123,9 +124,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Pastikan transaksi Midtrans memang merujuk pada bill ini
     const midtransBillId =
       typeof statusJson?.custom_field1 === 'string' ? statusJson.custom_field1 : '';
-    const matchesBill =
-      (midtransBillId && midtransBillId === bill.id) ||
-      orderId.includes(String(bill.invoice_number || ''));
+    const orderPrefix = `DSL-${bill.invoice_number}-`;
+    const matchesBill = midtransBillId
+      ? midtransBillId === bill.id
+      : orderId.startsWith(orderPrefix) && /^\d+$/.test(orderId.slice(orderPrefix.length));
 
     if (!matchesBill) {
       return res.status(403).json({ error: 'Order Midtrans tidak cocok dengan tagihan ini.' });
@@ -138,6 +140,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       (transactionStatus === 'capture' && (!fraudStatus || fraudStatus === 'accept'));
 
     if (!isSettled) {
+      if (bill.status === 'paid') return res.status(200).json(alreadyPaidResponse);
       return res.status(200).json({
         settled: false,
         bill_id: bill.id,
@@ -151,6 +154,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       orderId,
       customBillId: bill.id,
       customAdminFee,
+      grossAmount: Number(statusJson?.gross_amount || 0),
     });
 
     if (!result.settled) {

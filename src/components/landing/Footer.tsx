@@ -57,7 +57,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/login" className="transition hover:text-lime">
-                  Login Warga
+                  Masuk Warga
                 </Link>
               </li>
               <li>
@@ -81,7 +81,7 @@ export function Footer() {
                   className="inline-flex items-center gap-1.5 font-semibold text-lime transition hover:underline"
                 >
                   <Shield className="h-3.5 w-3.5" />
-                  Login Admin Desa
+                  Masuk Admin Desa
                 </Link>
               </li>
               <li>
@@ -90,7 +90,7 @@ export function Footer() {
                   className="inline-flex items-center gap-1.5 transition hover:text-lime"
                 >
                   <ArrowUpRight className="h-3.5 w-3.5 text-lime" />
-                  Login Petugas Lapangan
+                  Masuk Petugas
                 </Link>
               </li>
               <li>
@@ -99,7 +99,7 @@ export function Footer() {
                   className="inline-flex items-center gap-1.5 transition hover:text-lime"
                 >
                   <ArrowUpRight className="h-3.5 w-3.5 text-lime" />
-                  Login Super Admin Platform
+                  Masuk Super Admin
                 </Link>
               </li>
             </ul>
@@ -107,7 +107,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col justify-between gap-3 border-t border-white/15 pt-6 text-xs text-on-surface-deep/65 sm:flex-row sm:items-center">
-          <span>© 2026 Desalink — Tegal, Jawa Tengah. Seluruh hak cipta dilindungi.</span>
+          <span>© 2026 DesaLink — Tegal, Jawa Tengah. Seluruh hak cipta dilindungi.</span>
           <span>100% Iuran Sampah Warga Masuk Langsung ke Kas Desa Mitra.</span>
         </div>
       </div>

@@ -5,7 +5,6 @@ import { useAuth, getLoginPathForRole } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { BrandLogo } from '../BrandLogo';
 import { LogoutConfirmModal } from '../auth/LogoutConfirmModal';
-import { getActiveDemoLoginState } from '../../utils/authSession';
 
 export interface SidebarNavItem {
   to: string;
@@ -54,7 +53,7 @@ export function DesktopSidebarLayout({
     try {
       await signOut();
       setLogoutModalOpen(false);
-      showToast('Sesi telah berakhir', 'Anda telah keluar dari akun dan sesi berhasil dibersihkan.');
+      showToast('Anda telah keluar');
       navigate(redirectPath, { replace: true });
     } finally {
       setLoggingOut(false);
@@ -70,7 +69,7 @@ export function DesktopSidebarLayout({
           end={item.end}
           onClick={onClickItem}
           className={({ isActive }) =>
-            `flex min-h-[46px] items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-semibold transition ${
+            `flex min-h-[48px] items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-semibold transition ${
               isActive
                 ? 'bg-primary text-on-primary shadow-soft'
                 : 'text-on-surface-muted hover:bg-surface-muted hover:text-primary'
@@ -96,7 +95,7 @@ export function DesktopSidebarLayout({
       {/* Sidebar Desktop */}
       <aside className="no-print hidden w-68 shrink-0 flex-col border-r border-outline-variant bg-surface lg:flex">
         <div className="border-b border-outline-variant px-5 py-5">
-          <Link to="/" className="inline-flex items-center">
+          <Link to={navItems[0].to} aria-label="Dasbor" className="inline-flex items-center">
             <BrandLogo variant="light" size="md" />
           </Link>
           <p className="mt-3 text-xs font-bold uppercase tracking-wider text-primary">{roleLabel}</p>
@@ -121,7 +120,7 @@ export function DesktopSidebarLayout({
               className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-outline-variant bg-surface px-4 text-sm font-semibold text-on-surface transition hover:border-status-danger-text hover:bg-status-danger-bg hover:text-status-danger-text"
             >
               <LogOut className="h-4 w-4" />
-              Logout
+              Keluar
             </button>
           </div>
         )}
@@ -171,7 +170,7 @@ export function DesktopSidebarLayout({
                   className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-outline-variant text-sm font-semibold text-status-danger-text hover:bg-status-danger-bg"
                 >
                   <LogOut className="h-4 w-4" />
-                  Logout
+                  Keluar
                 </button>
               </div>
             )}
@@ -237,7 +236,7 @@ export function DesktopSidebarLayout({
                 className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-2xl border border-outline-variant bg-surface px-3.5 text-sm font-semibold text-on-surface transition hover:border-status-danger-text hover:bg-status-danger-bg hover:text-status-danger-text"
               >
                 <LogOut className="h-4 w-4" />
-                Logout
+                Keluar
               </button>
             </div>
           ) : (
@@ -252,7 +251,6 @@ export function DesktopSidebarLayout({
         open={logoutModalOpen}
         loading={loggingOut}
         userName={profile?.full_name}
-        demoLabel={getActiveDemoLoginState()?.label}
         onCancel={() => setLogoutModalOpen(false)}
         onConfirm={handleConfirmSignOut}
       />

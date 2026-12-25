@@ -43,7 +43,7 @@ export function DaftarMitraPage() {
       });
       showToast(
         'Pengajuan kemitraan tersimpan',
-        'Tim Desalink akan segera menghubungi penanggung jawab desa melalui WhatsApp.'
+        'Tim DesaLink akan segera menghubungi penanggung jawab desa melalui WhatsApp.'
       );
     } catch (err) {
       showToast(
@@ -82,7 +82,7 @@ export function DaftarMitraPage() {
             </div>
             <p className="mt-3 text-sm leading-relaxed text-on-primary/80">
               Formulir ini mencatat minat kemitraan desa Anda untuk diverifikasi oleh Super Admin
-              Desalink. Akun Admin Desa dibuatkan setelah proses aktivasi resmi selesai.
+              DesaLink. Akun Admin Desa dibuatkan setelah proses aktivasi resmi selesai.
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export function DaftarMitraPage() {
                   <p className="mt-2 text-sm leading-relaxed text-on-surface-muted">
                     Terima kasih, <strong>{submitted.contactName}</strong>. Pengajuan untuk{' '}
                     <strong>{submitted.villageName}</strong> ({submitted.district}) telah tercatat di
-                    sistem Desalink. Anda dapat mempercepat koordinasi langsung melalui WhatsApp.
+                    sistem DesaLink. Anda dapat mempercepat koordinasi langsung melalui WhatsApp.
                   </p>
                 </div>
 
@@ -115,7 +115,7 @@ export function DaftarMitraPage() {
                     className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald px-5 py-3 text-sm font-bold text-on-emerald transition hover:bg-emerald/90"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    Hubungi Tim Desalink via WhatsApp
+                    Hubungi Tim DesaLink via WhatsApp
                   </a>
                   <Link
                     to="/"

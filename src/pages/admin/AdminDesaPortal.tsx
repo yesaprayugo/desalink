@@ -276,7 +276,7 @@ export function AdminDesaPortal() {
       setPPhone('');
       setPEmail('');
       setPPassword('');
-      showToast('Akun petugas dibuat', 'Petugas dapat login melalui /petugas/login.');
+      showToast('Akun petugas dibuat', 'Petugas dapat masuk melalui /petugas/login.');
       await loadAll();
     } catch (err) {
       showToast('Gagal membuat akun petugas', err instanceof Error ? err.message : '', 'error');
@@ -432,10 +432,10 @@ export function AdminDesaPortal() {
   const unpaidVillageInvoicesCount = villageInvoices.filter((inv) => inv.status === 'unpaid').length;
 
   const navItems: SidebarNavItem[] = [
-    { to: '/admin', label: 'Dashboard Desa', icon: <LayoutDashboard className="h-4 w-4" />, end: true },
+    { to: '/admin', label: 'Dasbor', icon: <LayoutDashboard className="h-4 w-4" />, end: true },
     {
       to: '/admin/warga',
-      label: 'Warga & Verifikasi',
+      label: 'Data Warga',
       icon: <Users className="h-4 w-4" />,
       badge: pendingCustomers.length,
     },
@@ -443,14 +443,14 @@ export function AdminDesaPortal() {
     { to: '/admin/tarif-jadwal', label: 'Tarif & Jadwal', icon: <Calendar className="h-4 w-4" /> },
     {
       to: '/admin/tagihan',
-      label: 'Tagihan & Invoice',
+      label: 'Tagihan Warga',
       icon: <Receipt className="h-4 w-4" />,
       badge: overdueBills.length,
     },
     { to: '/admin/laporan', label: 'Laporan Kas', icon: <FileBarChart2 className="h-4 w-4" /> },
     {
       to: '/admin/langganan',
-      label: 'Langganan & Tagihan',
+      label: 'Langganan Desa',
       icon: <CreditCard className="h-4 w-4" />,
       badge: unpaidVillageInvoicesCount,
     },
@@ -458,14 +458,14 @@ export function AdminDesaPortal() {
   ];
 
   const pageTitleMap: Record<string, string> = {
-    '/admin': `Dashboard ${villageName}`,
-    '/admin/warga': 'Data Warga & Verifikasi',
-    '/admin/petugas': 'Kelola Petugas Lapangan',
-    '/admin/tarif-jadwal': 'Kategori Tarif & Jadwal Angkut',
-    '/admin/tagihan': 'Tagihan & Invoice Bulanan',
-    '/admin/laporan': 'Laporan Kas & Pengangkutan',
-    '/admin/langganan': `Langganan & Tagihan ${villageName}`,
-    '/admin/profil': 'Profil & Keamanan Akun',
+    '/admin': 'Dasbor',
+    '/admin/warga': 'Data Warga',
+    '/admin/petugas': 'Petugas Lapangan',
+    '/admin/tarif-jadwal': 'Tarif & Jadwal',
+    '/admin/tagihan': 'Tagihan Warga',
+    '/admin/laporan': 'Laporan Kas',
+    '/admin/langganan': 'Langganan Desa',
+    '/admin/profil': 'Profil & Keamanan',
   };
 
   const guardSuspended = (element: React.ReactNode) =>
@@ -480,7 +480,7 @@ export function AdminDesaPortal() {
       roleLabel="Admin Desa"
       subtitle={villageName}
       navItems={navItems}
-      pageTitle={pageTitleMap[location.pathname] || `Dashboard ${villageName}`}
+      pageTitle={pageTitleMap[location.pathname] || 'Dasbor'}
       accountPlacement="header"
       headerAccountSubtitle={adminRoleSubtitle}
     >
@@ -489,8 +489,8 @@ export function AdminDesaPortal() {
           role="alert"
           className={`mb-5 flex flex-col justify-between gap-3 rounded-2xl border p-4 shadow-xs sm:flex-row sm:items-center ${
             urgentVillageDays !== null && urgentVillageDays < 0
-              ? 'border-red-300 bg-status-danger-bg text-status-danger-text'
-              : 'border-amber-300 bg-status-warning-bg text-status-warning-text'
+              ? 'border-status-danger-text/20 bg-status-danger-bg text-status-danger-text'
+              : 'border-status-warning-text/20 bg-status-warning-bg text-status-warning-text'
           }`}
         >
           <div className="flex items-start gap-3">
@@ -514,7 +514,7 @@ export function AdminDesaPortal() {
           </div>
           <Link
             to="/admin/langganan"
-            className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-surface px-4 text-xs font-extrabold text-primary shadow-2xs transition hover:bg-mint"
+            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-surface px-4 text-xs font-extrabold text-primary shadow-2xs transition hover:bg-mint"
           >
             Bayar Sekarang
             <ArrowRight className="h-3.5 w-3.5" />
@@ -538,7 +538,7 @@ export function AdminDesaPortal() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <div className="rounded-3xl border border-outline-variant bg-surface p-5">
                     <div className="flex items-center justify-between text-on-surface-muted">
-                      <span className="text-xs font-semibold">Warga Aktif / Pending</span>
+                      <span className="text-xs font-semibold">Warga Aktif / Menunggu</span>
                       <Users className="h-4 w-4 text-primary" />
                     </div>
                     <p className="mt-2 font-mono text-3xl font-extrabold text-primary tabular-nums">
@@ -624,7 +624,7 @@ export function AdminDesaPortal() {
                             <button
                               type="button"
                               onClick={() => openCoordModal(c)}
-                              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-outline-variant px-3 text-xs font-semibold text-primary hover:bg-mint"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant px-3 text-xs font-semibold text-primary hover:bg-mint"
                             >
                               <MapPin className="h-3.5 w-3.5" />
                               Cek Peta
@@ -632,7 +632,7 @@ export function AdminDesaPortal() {
                             <button
                               type="button"
                               onClick={() => handleVerifyCustomer(c, 'active')}
-                              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-emerald px-3.5 text-xs font-bold text-on-emerald hover:bg-emerald/90"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald px-3.5 text-xs font-bold text-on-emerald hover:bg-emerald/90"
                             >
                               <Check className="h-3.5 w-3.5" />
                               Setujui
@@ -640,7 +640,7 @@ export function AdminDesaPortal() {
                             <button
                               type="button"
                               onClick={() => handleVerifyCustomer(c, 'rejected')}
-                              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-status-danger-bg px-3.5 text-xs font-semibold text-status-danger-text"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-status-danger-bg px-3.5 text-xs font-semibold text-status-danger-text"
                             >
                               <X className="h-3.5 w-3.5" />
                               Tolak
@@ -685,7 +685,7 @@ export function AdminDesaPortal() {
                   <div className="flex flex-wrap gap-2">
                     {[
                       { id: 'all', label: `Semua (${customers.length})` },
-                      { id: 'pending', label: `Pending (${pendingCustomers.length})` },
+                      { id: 'pending', label: `Menunggu (${pendingCustomers.length})` },
                       { id: 'active', label: `Aktif (${activeCustomers.length})` },
                       {
                         id: 'rejected',
@@ -770,7 +770,7 @@ export function AdminDesaPortal() {
                             <button
                               type="button"
                               onClick={() => openCoordModal(c)}
-                              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3.5 text-xs font-semibold text-primary hover:border-emerald"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3.5 text-xs font-semibold text-primary hover:border-emerald"
                             >
                               <MapPin className="h-3.5 w-3.5" />
                               Koreksi Peta
@@ -788,7 +788,7 @@ export function AdminDesaPortal() {
                                   email: c.email,
                                 })
                               }
-                              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3.5 text-xs font-bold text-primary transition hover:border-emerald hover:bg-mint"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3.5 text-xs font-bold text-primary transition hover:border-emerald hover:bg-mint"
                             >
                               <KeyRound className="h-3.5 w-3.5" />
                               Reset Sandi
@@ -798,7 +798,7 @@ export function AdminDesaPortal() {
                               <button
                                 type="button"
                                 onClick={() => handleVerifyCustomer(c, 'active')}
-                                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-emerald px-3.5 text-xs font-bold text-on-emerald"
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald px-3.5 text-xs font-bold text-on-emerald"
                               >
                                 <Check className="h-3.5 w-3.5" />
                                 Setujui
@@ -808,7 +808,7 @@ export function AdminDesaPortal() {
                               <button
                                 type="button"
                                 onClick={() => handleVerifyCustomer(c, 'rejected')}
-                                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-status-danger-bg px-3.5 text-xs font-semibold text-status-danger-text"
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-status-danger-bg px-3.5 text-xs font-semibold text-status-danger-text"
                               >
                                 <X className="h-3.5 w-3.5" />
                                 Tolak
@@ -859,7 +859,7 @@ export function AdminDesaPortal() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold">Email Login *</label>
+                      <label className="block text-xs font-semibold">Email Akun *</label>
                       <input
                         type="email"
                         required
@@ -931,7 +931,7 @@ export function AdminDesaPortal() {
                                   email: pt.email,
                                 })
                               }
-                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3 text-xs font-bold text-primary transition hover:border-emerald hover:bg-primary hover:text-white"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3 text-xs font-bold text-primary transition hover:border-emerald hover:bg-primary hover:text-white"
                             >
                               <KeyRound className="h-3.5 w-3.5" />
                               Reset Sandi
@@ -1031,7 +1031,7 @@ export function AdminDesaPortal() {
                               <button
                                 type="button"
                                 onClick={() => openEditTariffModal(t)}
-                                className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-outline-variant bg-mint px-3 text-xs font-bold text-primary transition hover:border-emerald"
+                                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-outline-variant bg-mint px-3 text-xs font-bold text-primary transition hover:border-emerald"
                               >
                                 <Edit3 className="h-3.5 w-3.5" />
                                 Edit
@@ -1040,7 +1040,7 @@ export function AdminDesaPortal() {
                                 type="button"
                                 onClick={() => handleToggleTariff(t)}
                                 title={active ? 'Nonaktifkan kategori' : 'Aktifkan kategori'}
-                                className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-outline-variant bg-surface px-3 text-xs font-semibold text-on-surface hover:bg-surface-muted"
+                                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-outline-variant bg-surface px-3 text-xs font-semibold text-on-surface hover:bg-surface-muted"
                               >
                                 <Power className="h-3.5 w-3.5" />
                                 {active ? 'Nonaktifkan' : 'Aktifkan'}
@@ -1332,7 +1332,7 @@ export function AdminDesaPortal() {
                   required
                   value={wEmail}
                   onChange={(e) => setWEmail(e.target.value)}
-                  placeholder="Email Login *"
+                  placeholder="Email Akun *"
                   className="rounded-2xl border border-outline-variant bg-mint/40 px-4 py-3 text-sm"
                 />
                 <input

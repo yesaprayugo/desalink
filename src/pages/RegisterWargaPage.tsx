@@ -125,7 +125,7 @@ export function RegisterWargaPage() {
           <p className="text-sm text-on-surface-muted">
             Sudah terdaftar?{' '}
             <Link to="/login" className="font-semibold text-primary hover:underline">
-              Login Warga
+              Masuk
             </Link>
           </p>
         </div>
@@ -279,7 +279,7 @@ export function RegisterWargaPage() {
                     type="button"
                     onClick={handleUseGps}
                     disabled={locating}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3 py-1.5 text-xs font-semibold text-primary hover:border-emerald"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3 py-1.5 text-xs font-semibold text-primary hover:border-emerald"
                   >
                     <Crosshair className="h-3.5 w-3.5" />
                     {locating ? 'Mencari GPS...' : 'Gunakan Lokasi Saya'}

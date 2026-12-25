@@ -346,7 +346,7 @@ export function PetugasApp() {
             element={
               <div className="space-y-5">
                 {/* 1. FIELD SUMMARY HEADER (DEEP FOREST GREEN) */}
-                <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F3D2E] via-[#134D3A] to-[#08241B] p-5 text-white shadow-elevated sm:p-6">
+                <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary to-surface-deep p-5 text-white shadow-elevated sm:p-6">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-lime/15 blur-3xl"
@@ -424,7 +424,7 @@ export function PetugasApp() {
                       onClick={() => setViewMode('map')}
                       className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-extrabold transition ${
                         viewMode === 'map'
-                          ? 'bg-primary text-white shadow-sm'
+                          ? 'bg-primary text-on-primary shadow-sm'
                           : 'text-on-surface-muted hover:text-primary'
                       }`}
                     >
@@ -436,7 +436,7 @@ export function PetugasApp() {
                       onClick={() => setViewMode('list')}
                       className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-extrabold transition ${
                         viewMode === 'list'
-                          ? 'bg-primary text-white shadow-sm'
+                          ? 'bg-primary text-on-primary shadow-sm'
                           : 'text-on-surface-muted hover:text-primary'
                       }`}
                     >
@@ -488,9 +488,9 @@ export function PetugasApp() {
                           key={pill.id}
                           type="button"
                           onClick={() => setActiveFilter(pill.id)}
-                          className={`inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 text-xs font-bold transition ${
+                          className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-xs font-bold transition ${
                             active
-                              ? 'bg-primary text-white shadow-xs'
+                              ? 'bg-primary text-on-primary shadow-xs'
                               : 'border border-outline-variant bg-mint/60 text-on-surface hover:border-emerald'
                           }`}
                         >
@@ -541,14 +541,14 @@ export function PetugasApp() {
                         task.pinColor === 'green'
                           ? 'bg-emerald'
                           : task.pinColor === 'yellow'
-                          ? 'bg-amber-500'
-                          : 'bg-red-500';
+                          ? 'bg-status-warning-text'
+                          : 'bg-status-danger-text';
                       const badgeCls =
                         task.pinColor === 'green'
                           ? 'border border-emerald/30 bg-emerald/15 text-primary'
                           : task.pinColor === 'yellow'
-                          ? 'border border-amber-300 bg-amber-50 text-amber-900'
-                          : 'border border-red-200 bg-status-danger-bg text-status-danger-text';
+                          ? 'border border-status-warning-text/20 bg-status-warning-bg text-status-warning-text'
+                          : 'border border-status-danger-text/20 bg-status-danger-bg text-status-danger-text';
 
                       const hasCoords =
                         typeof task.customer.latitude === 'number' &&
@@ -642,7 +642,7 @@ export function PetugasApp() {
             element={
               <div className="space-y-6">
                 {/* Total Setoran Tunai Hero Card */}
-                <div className="rounded-3xl bg-gradient-to-br from-[#0F3D2E] via-[#134D3A] to-[#08241B] p-6 text-white shadow-elevated">
+                <div className="rounded-3xl bg-gradient-to-br from-primary via-primary to-surface-deep p-6 text-white shadow-elevated">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <div className="mb-3">
@@ -688,7 +688,7 @@ export function PetugasApp() {
                   </div>
                   <div className="rounded-2xl border border-outline-variant bg-surface p-4 shadow-soft">
                     <p className="text-[11px] font-semibold text-on-surface-muted">Tersisa</p>
-                    <p className="mt-1 font-mono text-2xl font-extrabold text-amber-600 tabular-nums">
+                    <p className="mt-1 font-mono text-2xl font-extrabold text-status-warning-text tabular-nums">
                       {remainingCount}
                     </p>
                     <p className="mt-0.5 text-[11px] text-on-surface-muted">Belum diambil</p>
@@ -791,7 +791,7 @@ export function PetugasApp() {
                               className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold ${
                                 isPicked
                                   ? 'border border-emerald/30 bg-emerald/15 text-primary'
-                                  : 'border border-red-200 bg-status-danger-bg text-status-danger-text'
+                                  : 'border border-status-danger-text/20 bg-status-danger-bg text-status-danger-text'
                               }`}
                             >
                               {isPicked ? 'Diangkut' : 'Terlewat'}
@@ -974,7 +974,7 @@ export function PetugasApp() {
                     type="button"
                     disabled={busyAction}
                     onClick={handleConfirmCashPayment}
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-lime px-4 text-sm font-extrabold text-on-lime transition hover:brightness-95 disabled:opacity-60"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-lime px-4 text-sm font-extrabold text-on-lime transition hover:brightness-95 disabled:opacity-60"
                   >
                     {busyAction ? (
                       <>
@@ -992,7 +992,7 @@ export function PetugasApp() {
                     type="button"
                     disabled={busyAction}
                     onClick={() => setConfirmingCash(false)}
-                    className="inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-outline-variant bg-surface px-4 text-sm font-bold text-on-surface hover:bg-surface-muted"
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-outline-variant bg-surface px-4 text-sm font-bold text-on-surface hover:bg-surface-muted"
                   >
                     Batal
                   </button>
@@ -1017,14 +1017,14 @@ export function PetugasApp() {
                   />
                 </div>
 
-                {/* Tombol Aksi Besar Satu Tangan (min-h-[52px]) */}
+                {/* Tombol Aksi Besar Satu Tangan (min-h-[48px]) */}
                 <div className="mt-5 space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <button
                       type="button"
                       disabled={busyAction}
                       onClick={() => handleMarkPickup('picked_up')}
-                      className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-sm font-extrabold text-white shadow-sm transition hover:bg-primary/90 disabled:opacity-60"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-sm font-extrabold text-white shadow-sm transition hover:bg-primary/90 disabled:opacity-60"
                     >
                       {busyAction ? (
                         <Loader2 className="h-5 w-5 animate-spin text-lime" />
@@ -1037,7 +1037,7 @@ export function PetugasApp() {
                       type="button"
                       disabled={busyAction}
                       onClick={() => handleMarkPickup('skipped')}
-                      className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-red-200 bg-status-danger-bg px-4 text-sm font-extrabold text-status-danger-text transition hover:bg-red-100 disabled:opacity-60"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-status-danger-text/20 bg-status-danger-bg px-4 text-sm font-extrabold text-status-danger-text transition hover:bg-status-danger-text/10 disabled:opacity-60"
                     >
                       <SkipForward className="h-5 w-5" />
                       Terlewat
@@ -1049,7 +1049,7 @@ export function PetugasApp() {
                       type="button"
                       disabled={busyAction}
                       onClick={() => setConfirmingCash(true)}
-                      className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-lime px-5 text-sm font-extrabold text-on-lime shadow-sm transition hover:brightness-95 disabled:opacity-60"
+                      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-lime px-5 text-sm font-extrabold text-on-lime shadow-sm transition hover:brightness-95 disabled:opacity-60"
                     >
                       <Banknote className="h-5 w-5" />
                       Catat Bayar Tunai ({formatRupiah(selectedTask.unpaidBill.amount)})

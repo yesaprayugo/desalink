@@ -61,7 +61,7 @@ export function InvoiceModal({ bill, onClose }: InvoiceModalProps) {
       >
         <div className="no-print mb-5 flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wider text-on-surface-muted">
-            Invoice Digital Desalink
+            Invoice Digital DesaLink
           </span>
           <button
             type="button"
@@ -86,7 +86,7 @@ export function InvoiceModal({ bill, onClose }: InvoiceModalProps) {
               {bill.invoice_number}
             </h2>
             <p className="mt-0.5 text-xs text-on-surface-muted">
-              {bill.village_name || 'Desa Mitra Desalink'}
+              {bill.village_name || 'Desa Mitra DesaLink'}
             </p>
           </div>
         </div>
@@ -177,7 +177,7 @@ export function InvoiceModal({ bill, onClose }: InvoiceModalProps) {
 
         <p className="mt-5 rounded-xl bg-surface-muted px-3.5 py-2.5 text-xs leading-relaxed text-on-surface-muted">
           100% iuran pokok masuk ke kas resmi {bill.village_name || 'Desa Mitra'}. Dokumen ini sah
-          sebagai bukti tagihan dan pembayaran layanan pengangkutan sampah Desalink.
+          sebagai bukti tagihan dan pembayaran layanan pengangkutan sampah DesaLink.
         </p>
 
         <div className="no-print mt-6 flex flex-col gap-3 sm:flex-row">

@@ -222,7 +222,7 @@ export function ResetPasswordModal({ target, onClose }: ResetPasswordModalProps)
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-outline-variant bg-surface px-4 text-xs font-bold text-primary transition hover:bg-mint"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-outline-variant bg-surface px-4 text-xs font-bold text-primary transition hover:bg-mint"
                 >
                   {copied ? (
                     <>
@@ -240,7 +240,7 @@ export function ResetPasswordModal({ target, onClose }: ResetPasswordModalProps)
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-emerald px-4 text-xs font-extrabold text-on-emerald transition hover:bg-emerald/90"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-emerald px-4 text-xs font-extrabold text-on-emerald transition hover:bg-emerald/90"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Kirim via WhatsApp
@@ -272,7 +272,7 @@ export function ResetPasswordModal({ target, onClose }: ResetPasswordModalProps)
                     className="inline-flex items-center gap-1 rounded-lg bg-mint px-2.5 py-1 text-[11px] font-bold text-primary transition hover:bg-emerald/20"
                   >
                     <Dices className="h-3.5 w-3.5 text-emerald" />
-                    Generate Acak
+                    Buat Acak
                   </button>
                 </div>
 
@@ -284,7 +284,7 @@ export function ResetPasswordModal({ target, onClose }: ResetPasswordModalProps)
                     minLength={6}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Ketik atau klik Generate Acak"
+                    placeholder="Ketik atau klik Buat Acak"
                     className="min-h-[48px] w-full rounded-2xl border border-outline-variant bg-mint/40 pl-4 pr-11 font-mono text-sm text-on-surface focus:border-primary focus:bg-surface"
                   />
                   <button

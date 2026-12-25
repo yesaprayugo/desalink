@@ -47,8 +47,8 @@ const SUBSCRIPTION_META: Record<SubscriptionStatus, { label: string; cls: string
   pending_activation: { label: 'Menunggu Aktivasi', cls: 'bg-surface-muted text-on-surface-muted' },
   due_soon: { label: 'Segera Jatuh Tempo', cls: 'bg-status-warning-bg text-status-warning-text' },
   overdue: { label: 'Menunggak', cls: 'bg-status-danger-bg text-status-danger-text' },
-  suspended: { label: 'Suspended', cls: 'bg-status-danger-bg text-status-danger-text' },
-  trial: { label: 'Trial', cls: 'bg-status-warning-bg text-status-warning-text' },
+  suspended: { label: 'Ditangguhkan', cls: 'bg-status-danger-bg text-status-danger-text' },
+  trial: { label: 'Uji Coba', cls: 'bg-status-warning-bg text-status-warning-text' },
   inactive: { label: 'Nonaktif', cls: 'bg-status-danger-bg text-status-danger-text' },
 };
 
@@ -192,7 +192,7 @@ export function SuperAdminPortal() {
       setAdminPassword('');
       showToast(
         'Akun Admin Desa berhasil dibuat',
-        'Admin Desa baru dapat langsung login melalui /admin/login.'
+        'Admin Desa baru dapat langsung masuk melalui /admin/login.'
       );
       await loadAll();
     } catch (err) {
@@ -227,11 +227,11 @@ export function SuperAdminPortal() {
   const monthlyRecurring = activeVillageCount * 250000;
 
   const navItems: SidebarNavItem[] = [
-    { to: '/super-admin', label: 'Ringkasan Global', icon: <Globe className="h-4 w-4" />, end: true },
+    { to: '/super-admin', label: 'Dasbor', icon: <Globe className="h-4 w-4" />, end: true },
     { to: '/super-admin/desa', label: 'Desa Mitra', icon: <Building2 className="h-4 w-4" /> },
     {
       to: '/super-admin/langganan',
-      label: 'Langganan & Tagihan Mitra',
+      label: 'Langganan Desa',
       icon: <CreditCard className="h-4 w-4" />,
       badge: unpaidPartnerInvoicesCount,
     },
@@ -245,14 +245,14 @@ export function SuperAdminPortal() {
   ];
 
   const pageTitleMap: Record<string, string> = {
-    '/super-admin': 'Dashboard Global Desalink',
-    '/super-admin/desa': 'Manajemen Desa Mitra',
-    '/super-admin/langganan': 'Langganan & Tagihan Mitra',
-    '/super-admin/admin-desa': 'Kelola Akun Admin Desa',
-    '/super-admin/pengajuan': 'Pengajuan Kemitraan Masuk',
+    '/super-admin': 'Dasbor',
+    '/super-admin/desa': 'Desa Mitra',
+    '/super-admin/langganan': 'Langganan Desa',
+    '/super-admin/admin-desa': 'Akun Admin Desa',
+    '/super-admin/pengajuan': 'Pengajuan Mitra',
   };
 
-  const pageTitle = pageTitleMap[location.pathname] || 'Dashboard Global Desalink';
+  const pageTitle = pageTitleMap[location.pathname] || 'Dasbor';
 
   return (
     <DesktopSidebarLayout
@@ -370,7 +370,7 @@ export function SuperAdminPortal() {
                                 <button
                                   type="button"
                                   onClick={() => openEditVillage(v)}
-                                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3 py-1.5 text-xs font-semibold text-primary hover:bg-surface-muted"
+                                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3 py-1.5 text-xs font-semibold text-primary hover:bg-surface-muted"
                                 >
                                   <Edit3 className="h-3.5 w-3.5" />
                                   Kelola
@@ -443,7 +443,7 @@ export function SuperAdminPortal() {
                                 <button
                                   type="button"
                                   onClick={() => openEditVillage(v)}
-                                  className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-outline-variant px-3 text-xs font-semibold text-primary hover:bg-surface-muted"
+                                  className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-outline-variant px-3 text-xs font-semibold text-primary hover:bg-surface-muted"
                                 >
                                   <Edit3 className="h-3.5 w-3.5" />
                                   Edit
@@ -451,7 +451,7 @@ export function SuperAdminPortal() {
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteVillage(v)}
-                                  className="inline-flex min-h-[38px] items-center gap-1 rounded-xl bg-status-danger-bg px-3 text-xs font-semibold text-status-danger-text hover:opacity-85"
+                                  className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-status-danger-bg px-3 text-xs font-semibold text-status-danger-text hover:opacity-85"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                   Hapus
@@ -541,7 +541,7 @@ export function SuperAdminPortal() {
 
                     <div>
                       <label className="block text-xs font-semibold text-on-surface">
-                        Email Login *
+                        Email Akun *
                       </label>
                       <input
                         type="email"
@@ -622,7 +622,7 @@ export function SuperAdminPortal() {
                                   email: adm.email,
                                 })
                               }
-                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3 text-xs font-bold text-primary transition hover:border-emerald hover:bg-primary hover:text-white"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3 text-xs font-bold text-primary transition hover:border-emerald hover:bg-primary hover:text-white"
                             >
                               <KeyRound className="h-3.5 w-3.5" />
                               Reset Sandi
@@ -695,7 +695,7 @@ export function SuperAdminPortal() {
                           <div className="flex flex-wrap items-center gap-2.5">
                             <a
                               href={`https://wa.me/${normalizeWaPhone(inq.phone)}?text=${encodeURIComponent(
-                                `Halo ${inq.contact_name}, kami dari tim Desalink menindaklanjuti pengajuan kemitraan untuk ${inq.village_name}.`
+                                `Halo ${inq.contact_name}, kami dari tim DesaLink menindaklanjuti pengajuan kemitraan untuk ${inq.village_name}.`
                               )}`}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -796,8 +796,8 @@ export function SuperAdminPortal() {
                   <option value="pending_activation">Menunggu Aktivasi</option>
                   <option value="due_soon">Segera Jatuh Tempo</option>
                   <option value="overdue">Menunggak</option>
-                  <option value="suspended">Suspended</option>
-                  <option value="trial">Trial (Uji Coba)</option>
+                  <option value="suspended">Ditangguhkan</option>
+                  <option value="trial">Uji Coba</option>
                   <option value="inactive">Nonaktif</option>
                 </select>
               </div>

@@ -154,7 +154,7 @@ export function AdminBillingSection({
             className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-sm font-semibold text-on-primary transition hover:bg-primary/90"
           >
             <Plus className="h-4 w-4" />
-            Generate Tagihan Bulanan
+            Terbitkan Tagihan Bulanan
           </button>
         </div>
 
@@ -179,7 +179,7 @@ export function AdminBillingSection({
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id as typeof filter)}
-              className={`min-h-[42px] rounded-2xl px-4 text-xs font-bold transition ${
+              className={`min-h-[40px] rounded-2xl px-4 text-xs font-bold transition ${
                 filter === tab.id
                   ? 'bg-primary text-on-primary'
                   : 'border border-outline-variant bg-mint/60 text-on-surface-muted hover:border-emerald hover:text-primary'
@@ -243,7 +243,7 @@ export function AdminBillingSection({
                         <button
                           type="button"
                           onClick={() => openEditBillModal(bill)}
-                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3.5 text-xs font-bold text-primary hover:border-emerald hover:bg-mint"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3.5 text-xs font-bold text-primary hover:border-emerald hover:bg-mint"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                           Edit Nominal
@@ -252,7 +252,7 @@ export function AdminBillingSection({
                           href={buildWhatsAppBillUrl(bill, villageName)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3.5 text-xs font-semibold text-primary hover:border-emerald"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3.5 text-xs font-semibold text-primary hover:border-emerald"
                         >
                           <MessageCircle className="h-4 w-4 text-emerald" />
                           {bill.billing_state === 'overdue' ? 'Tagih via WA' : 'Ingatkan via WA'}
@@ -260,7 +260,7 @@ export function AdminBillingSection({
                         <button
                           type="button"
                           onClick={() => handleCashMark(bill)}
-                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-emerald px-3.5 text-xs font-bold text-on-emerald hover:bg-emerald/90"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald px-3.5 text-xs font-bold text-on-emerald hover:bg-emerald/90"
                         >
                           <Banknote className="h-4 w-4" />
                           Lunasi Tunai
@@ -271,7 +271,7 @@ export function AdminBillingSection({
                     <button
                       type="button"
                       onClick={() => onOpenInvoice(bill)}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3.5 text-xs font-semibold text-on-surface hover:bg-surface-muted"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3.5 text-xs font-semibold text-on-surface hover:bg-surface-muted"
                     >
                       <Receipt className="h-4 w-4 text-primary" />
                       Invoice
@@ -284,7 +284,7 @@ export function AdminBillingSection({
         </div>
       </div>
 
-      {/* Modal Generate Tagihan Bulanan */}
+      {/* Modal Terbitkan Tagihan Bulanan */}
       {genOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-surface-deep/60 p-4 backdrop-blur-xs"
@@ -296,7 +296,7 @@ export function AdminBillingSection({
           >
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-bold text-on-surface">
-                Generate Tagihan Bulanan
+                Terbitkan Tagihan Bulanan
               </h3>
               <button
                 type="button"

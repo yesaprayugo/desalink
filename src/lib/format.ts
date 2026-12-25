@@ -101,12 +101,12 @@ export function buildWhatsAppBillUrl(bill: BillWithStatus, villageName: string):
 
   const message =
     `Halo Bapak/Ibu ${bill.customer_name || 'Warga'},\n\n` +
-    `Pengingat tagihan iuran pengangkutan sampah ${villageName} melalui Desalink:\n` +
+    `Pengingat tagihan iuran pengangkutan sampah ${villageName} melalui DesaLink:\n` +
     `• No. Invoice: ${bill.invoice_number}\n` +
     `• Periode: ${period}\n` +
     `• Nominal: ${amount}\n` +
     `• Status: ${statusText}\n\n` +
-    `Pembayaran dapat dilakukan secara online (QRIS/VA/E-Wallet) di aplikasi Desalink atau tunai saat petugas pengangkutan datang. Terima kasih telah menjaga kebersihan lingkungan desa.`;
+    `Pembayaran dapat dilakukan secara online (QRIS/VA/E-Wallet) di aplikasi DesaLink atau tunai saat petugas pengangkutan datang. Terima kasih telah menjaga kebersihan lingkungan desa.`;
 
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
@@ -117,9 +117,9 @@ export function buildWhatsAppPartnerUrl(
   contactName: string
 ): string {
   const message =
-    `Halo Tim Desalink,\n` +
+    `Halo Tim DesaLink,\n` +
     `Saya ${contactName} dari ${villageName} (${district}). ` +
-    `Kami berminat mengajukan kemitraan pengelolaan layanan sampah desa melalui platform Desalink.`;
+    `Kami berminat mengajukan kemitraan pengelolaan layanan sampah desa melalui platform DesaLink.`;
   return `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
 }
 

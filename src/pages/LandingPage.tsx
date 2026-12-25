@@ -138,7 +138,7 @@ export function LandingPage() {
     {
       num: '01',
       title: 'Ajukan Kemitraan Desa',
-      desc: 'Perangkat desa atau pengurus BUMDes mengisi formulir kemitraan, lalu tim Desalink menghubungi via WhatsApp untuk aktivasi.',
+      desc: 'Perangkat desa atau pengurus BUMDes mengisi formulir kemitraan, lalu tim DesaLink menghubungi via WhatsApp untuk aktivasi.',
     },
     {
       num: '02',
@@ -164,14 +164,14 @@ export function LandingPage() {
       desc: 'Kelola verifikasi warga, koreksi koordinat rumah, penerbitan tagihan massal, pengingat WA, serta laporan kas bulanan siap ekspor CSV.',
       ctaLabel: 'Ajukan Kemitraan Desa',
       to: '/daftar-mitra',
-      secondaryLabel: 'Login Admin Desa',
+      secondaryLabel: 'Masuk Admin Desa',
       secondaryTo: '/admin/login',
     },
     {
       icon: <Truck className="h-6 w-6" />,
       role: 'Petugas Pengangkutan',
       desc: 'Antarmuka mobile bertombol besar dengan peta rumah berwarna, penandaan status angkut harian, pencatatan bayar tunai, dan rekap setoran.',
-      ctaLabel: 'Login Petugas',
+      ctaLabel: 'Masuk Petugas',
       to: '/petugas/login',
       secondaryLabel: null,
       secondaryTo: null,
@@ -182,7 +182,7 @@ export function LandingPage() {
       desc: 'Pantau status tagihan dan pengingat jatuh tempo, bayar iuran via Midtrans Snap dari rumah, cetak invoice digital, dan cek riwayat angkut.',
       ctaLabel: 'Daftar Sebagai Warga',
       to: '/register',
-      secondaryLabel: 'Sudah punya akun? Login',
+      secondaryLabel: 'Sudah punya akun? Masuk',
       secondaryTo: '/login',
     },
   ];
@@ -355,7 +355,7 @@ export function LandingPage() {
           <div className="mx-auto max-w-6xl px-5">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-widest text-primary">
-                Fitur Utama Desalink
+                Fitur Utama DesaLink
               </p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">
                 Dirancang Praktis untuk Perangkat Desa, Petugas, dan Warga
@@ -483,7 +483,7 @@ export function LandingPage() {
                   Desa &amp; Kelurahan yang Telah Terhubung
                 </h2>
                 <p className="mt-3 text-base text-on-surface-muted">
-                  Daftar desa aktif dimuat langsung dari basis data Desalink. Warga dari desa di
+                  Daftar desa aktif dimuat langsung dari basis data DesaLink. Warga dari desa di
                   bawah dapat langsung mendaftar layanan secara mandiri.
                 </p>
               </div>
@@ -608,7 +608,7 @@ export function LandingPage() {
                   Langganan Operasional · Per Desa
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-bold text-on-primary">
-                  Langganan Platform Desalink
+                  Langganan Platform DesaLink
                 </h3>
                 <div className="mt-4 flex items-baseline gap-2">
                   <p className="font-mono text-4xl font-extrabold tracking-tight text-on-primary tabular-nums">
@@ -655,7 +655,7 @@ export function LandingPage() {
                 Siap Mewujudkan Tata Kelola Sampah Desa yang Bersih dan Transparan?
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-on-surface-deep/80 sm:text-base">
-                Hubungi tim Desalink di Tegal untuk demo langsung bersama perangkat desa atau
+                Hubungi tim DesaLink di Tegal untuk demo langsung bersama perangkat desa atau
                 daftarkan diri Anda jika desa Anda sudah terdaftar sebagai mitra aktif.
               </p>
             </div>

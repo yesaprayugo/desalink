@@ -206,13 +206,13 @@ export function AdminVillageBilling({
     <div className="space-y-6">
       {/* SOFT-LOCK SUSPENDED NOTICE */}
       {isSuspended && (
-        <div className="flex items-start gap-3.5 rounded-3xl border-2 border-red-300 bg-status-danger-bg p-5 text-status-danger-text shadow-soft">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-200/80 text-status-danger-text">
+        <div className="flex items-start gap-3.5 rounded-3xl border-2 border-status-danger-text/20 bg-status-danger-bg p-5 text-status-danger-text shadow-soft">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-status-danger-text/10 text-status-danger-text">
             <ShieldAlert className="h-6 w-6" />
           </div>
           <div>
             <h2 className="font-display text-base font-extrabold">
-              Akses Portal {villageName} Sedang Ditangguhkan (Suspended)
+              Akses Portal {villageName} Sedang Ditangguhkan
             </h2>
             <p className="mt-1 text-xs leading-relaxed">
               Karena terdapat tagihan kemitraan DesaLink yang melewati jatuh tempo, menu pengelolaan
@@ -224,7 +224,7 @@ export function AdminVillageBilling({
       )}
 
       {migrationNeeded && (
-        <div className="rounded-2xl border border-amber-300 bg-status-warning-bg p-4 text-xs text-status-warning-text">
+        <div className="rounded-2xl border border-status-warning-text/20 bg-status-warning-bg p-4 text-xs text-status-warning-text">
           <p className="font-display text-sm font-bold">
             Sistem Tagihan Kemitraan Belum Diaktifkan di Database
           </p>
@@ -242,7 +242,7 @@ export function AdminVillageBilling({
           <p className="text-xs font-semibold text-on-surface-muted">Status Langganan</p>
           <p className="mt-2 font-display text-xl font-extrabold text-primary">
             {isSuspended
-              ? 'Suspended'
+              ? 'Ditangguhkan'
               : village?.subscription_status === 'active'
               ? 'Aktif'
               : village?.subscription_status === 'due_soon'
@@ -304,7 +304,7 @@ export function AdminVillageBilling({
       {/* ACTIVE BILL CARD */}
       {activeUnpaidInvoice ? (
         <div className="overflow-hidden rounded-3xl border border-outline-variant bg-surface shadow-soft">
-          <div className="bg-gradient-to-r from-[#0E5A36] to-[#146C43] px-6 py-5 text-white">
+          <div className="bg-gradient-to-r from-primary to-primary/90 px-6 py-5 text-white">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-lime">
@@ -327,7 +327,7 @@ export function AdminVillageBilling({
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold ${
                   dueDays !== null && dueDays < 0
-                    ? 'bg-red-500 text-white'
+                    ? 'bg-status-danger-text text-white'
                     : dueDays !== null && dueDays <= 7
                     ? 'bg-lime text-on-lime'
                     : 'bg-white/20 text-white'
@@ -398,7 +398,7 @@ export function AdminVillageBilling({
                 type="button"
                 disabled={payingInvoiceId === activeUnpaidInvoice.id}
                 onClick={() => handlePayVillageBill(activeUnpaidInvoice)}
-                className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl bg-lime px-6 text-sm font-extrabold text-on-lime shadow-sm transition hover:brightness-95 disabled:opacity-70"
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-lime px-6 text-sm font-extrabold text-on-lime shadow-sm transition hover:brightness-95 disabled:opacity-70"
               >
                 {payingInvoiceId === activeUnpaidInvoice.id ? (
                   <>
@@ -483,7 +483,7 @@ export function AdminVillageBilling({
                       <button
                         type="button"
                         onClick={() => setReceiptInvoice(inv)}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3.5 text-xs font-bold text-primary transition hover:border-emerald hover:bg-primary hover:text-white"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-outline-variant bg-mint px-3.5 text-xs font-bold text-primary transition hover:border-emerald hover:bg-primary hover:text-white"
                       >
                         <Printer className="h-3.5 w-3.5" />
                         Cetak Kuitansi

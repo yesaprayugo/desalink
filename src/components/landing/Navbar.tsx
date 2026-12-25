@@ -101,11 +101,11 @@ export function Navbar() {
             </Link>
           ) : (
             <Link
-              to="/login"
+              to="/portal/login"
               className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap shrink-0 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary/90"
             >
               <User className="h-4 w-4" />
-              Login Warga
+              Masuk
             </Link>
           )}
         </div>
@@ -143,15 +143,15 @@ export function Navbar() {
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-outline-variant bg-mint px-4 text-sm font-semibold text-primary"
             >
               <Send className="h-4 w-4" />
-              Ajukan Mitra Desa
+              Daftar Mitra
             </Link>
             <Link
-              to={profile ? getHomePathForRole(profile.role) : '/login'}
+              to={profile ? getHomePathForRole(profile.role) : '/portal/login'}
               onClick={() => setMobileOpen(false)}
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-sm font-semibold text-on-primary"
             >
               <User className="h-4 w-4" />
-              {profile ? 'Buka Dasbor' : 'Login Warga'}
+              {profile ? 'Buka Dasbor' : 'Masuk'}
             </Link>
           </div>
         </div>

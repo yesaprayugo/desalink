@@ -191,7 +191,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
 
       if (error || !data.user) {
-        throw new Error(error?.message || 'Email atau kata sandi salah.');
+        throw new Error(
+          !error || error.code === 'invalid_credentials'
+            ? 'Email atau kata sandi salah.'
+            : error.message
+        );
       }
 
       const loaded = await loadSupabaseProfile(data.user.id, data.user.email || undefined);
@@ -212,7 +216,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         };
         const targetLoginPath = getLoginPathForRole(loaded.role);
         throw new Error(
-          `Akun ${roleLabelMap[loaded.role]} silakan masuk melalui halaman ${targetLoginPath}.`
+          `Akun ini terdaftar sebagai ${roleLabelMap[loaded.role]}. Masuk melalui halaman ${targetLoginPath}.`
         );
       }
 

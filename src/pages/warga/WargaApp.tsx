@@ -117,17 +117,17 @@ export function WargaApp() {
     >
       {loading ? (
         <div className="space-y-5">
-          <div className="h-52 animate-pulse rounded-3xl bg-[#0E5A36]/15" />
-          <div className="h-16 animate-pulse rounded-2xl bg-amber-100/70" />
+          <div className="h-52 animate-pulse rounded-3xl bg-primary/15" />
+          <div className="h-16 animate-pulse rounded-2xl bg-status-warning-text/10" />
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <div className="h-96 animate-pulse rounded-3xl bg-white lg:col-span-7" />
+            <div className="h-96 animate-pulse rounded-3xl bg-surface lg:col-span-7" />
             <div className="space-y-4 lg:col-span-5">
-              <div className="h-44 animate-pulse rounded-3xl bg-white" />
-              <div className="h-36 animate-pulse rounded-3xl bg-white" />
-              <div className="h-36 animate-pulse rounded-3xl bg-white" />
+              <div className="h-44 animate-pulse rounded-3xl bg-surface" />
+              <div className="h-36 animate-pulse rounded-3xl bg-surface" />
+              <div className="h-36 animate-pulse rounded-3xl bg-surface" />
             </div>
           </div>
-          <div className="h-56 animate-pulse rounded-3xl bg-white" />
+          <div className="h-56 animate-pulse rounded-3xl bg-surface" />
         </div>
       ) : (
         <Routes>
@@ -154,22 +154,22 @@ export function WargaApp() {
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h1 className="font-display text-xl font-extrabold text-[#0B1F17] sm:text-2xl">
+                    <h1 className="font-display text-xl font-extrabold text-on-surface sm:text-2xl">
                       Riwayat Layanan
                     </h1>
-                    <p className="text-xs text-[#5A7065]">
+                    <p className="text-xs text-on-surface-muted">
                       Catatan transaksi iuran sampah dan aktivitas pengangkutan rumah Anda
                     </p>
                   </div>
 
-                  <div className="inline-flex rounded-full border border-emerald-900/10 bg-white p-1 shadow-2xs">
+                  <div className="inline-flex rounded-full border border-outline-variant bg-surface p-1 shadow-2xs">
                     <button
                       type="button"
                       onClick={() => setHistoryTab('payments')}
                       className={`min-h-[40px] rounded-full px-4 text-xs font-bold transition sm:text-sm ${
                         historyTab === 'payments'
-                          ? 'bg-[#0E5A36] text-white shadow-xs'
-                          : 'text-[#5A7065] hover:text-[#0E5A36]'
+                          ? 'bg-primary text-on-primary shadow-xs'
+                          : 'text-on-surface-muted hover:text-primary'
                       }`}
                     >
                       Pembayaran ({payments.length})
@@ -179,8 +179,8 @@ export function WargaApp() {
                       onClick={() => setHistoryTab('pickups')}
                       className={`min-h-[40px] rounded-full px-4 text-xs font-bold transition sm:text-sm ${
                         historyTab === 'pickups'
-                          ? 'bg-[#0E5A36] text-white shadow-xs'
-                          : 'text-[#5A7065] hover:text-[#0E5A36]'
+                          ? 'bg-primary text-on-primary shadow-xs'
+                          : 'text-on-surface-muted hover:text-primary'
                       }`}
                     >
                       Pengangkutan ({pickups.length})
@@ -191,7 +191,7 @@ export function WargaApp() {
                 {historyTab === 'payments' ? (
                   <div className="space-y-3">
                     {payments.length === 0 ? (
-                      <div className="rounded-3xl border border-emerald-900/5 bg-white p-10 text-center text-sm text-[#5A7065] shadow-sm">
+                      <div className="rounded-3xl border border-outline-variant bg-surface p-10 text-center text-sm text-on-surface-muted shadow-sm">
                         Belum ada riwayat pembayaran yang tercatat.
                       </div>
                     ) : (
@@ -200,32 +200,32 @@ export function WargaApp() {
                         return (
                           <div
                             key={pay.id}
-                            className="flex flex-col justify-between gap-3 rounded-2xl border border-emerald-900/5 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:px-5"
+                            className="flex flex-col justify-between gap-3 rounded-2xl border border-outline-variant bg-surface p-4 shadow-sm sm:flex-row sm:items-center sm:px-5"
                           >
                             <div>
-                              <p className="font-display text-sm font-extrabold text-[#0B1F17]">
+                              <p className="font-display text-sm font-extrabold text-on-surface">
                                 {pay.month && pay.year
                                   ? `Iuran ${formatPeriod(pay.month, pay.year)}`
                                   : 'Pembayaran Iuran Sampah'}
                               </p>
-                              <p className="mt-0.5 font-mono text-xs text-[#5A7065] tabular-nums">
+                              <p className="mt-0.5 font-mono text-xs text-on-surface-muted tabular-nums">
                                 {pay.invoice_number || '-'} · Kode: {pay.transaction_code}
                               </p>
-                              <p className="mt-0.5 text-xs text-[#5A7065]">
+                              <p className="mt-0.5 text-xs text-on-surface-muted">
                                 {formatDateId(pay.paid_at)} ·{' '}
                                 {pay.method === 'online' ? 'Online (Midtrans)' : 'Tunai via Petugas'}
                               </p>
                             </div>
 
                             <div className="flex items-center justify-between gap-3 sm:justify-end">
-                              <span className="font-mono text-base font-extrabold text-[#0E5A36] tabular-nums">
+                              <span className="font-mono text-base font-extrabold text-primary tabular-nums">
                                 {formatRupiah(pay.amount)}
                               </span>
                               {matchedBill && (
                                 <button
                                   type="button"
                                   onClick={() => setSelectedInvoice(matchedBill)}
-                                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-emerald-900/10 bg-[#F4F8F6] px-3.5 text-xs font-bold text-[#0E5A36] transition hover:bg-[#0E5A36] hover:text-white"
+                                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-2xl border border-outline-variant bg-mint px-3.5 text-xs font-bold text-primary transition hover:bg-primary hover:text-white"
                                 >
                                   <Receipt className="h-3.5 w-3.5" />
                                   Invoice
@@ -238,13 +238,13 @@ export function WargaApp() {
                     )}
                   </div>
                 ) : (
-                  <div className="rounded-3xl border border-emerald-900/5 bg-white p-5 shadow-sm sm:p-6">
+                  <div className="rounded-3xl border border-outline-variant bg-surface p-5 shadow-sm sm:p-6">
                     {pickups.length === 0 ? (
-                      <div className="py-8 text-center text-sm text-[#5A7065]">
+                      <div className="py-8 text-center text-sm text-on-surface-muted">
                         Belum ada riwayat pengangkutan sampah.
                       </div>
                     ) : (
-                      <ol className="relative space-y-3 before:absolute before:bottom-6 before:left-[13px] before:top-6 before:w-px before:bg-emerald-900/12">
+                      <ol className="relative space-y-3 before:absolute before:bottom-6 before:left-[13px] before:top-6 before:w-px before:bg-outline-variant">
                         {pickups.map((pk) => {
                           const isPickedUp = pk.status === 'picked_up';
                           return (
@@ -252,8 +252,8 @@ export function WargaApp() {
                               <span
                                 className={`absolute left-0.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full ring-4 ring-white ${
                                   isPickedUp
-                                    ? 'bg-[#10B981] text-white'
-                                    : 'bg-[#EF4444] text-white'
+                                    ? 'bg-emerald text-white'
+                                    : 'bg-status-danger-text text-white'
                                 }`}
                               >
                                 {isPickedUp ? (
@@ -262,32 +262,32 @@ export function WargaApp() {
                                   <AlertCircle className="h-3.5 w-3.5 stroke-[2.5]" />
                                 )}
                               </span>
-                              <div className="flex flex-col justify-between gap-2.5 rounded-2xl border border-emerald-900/5 bg-[#F6F9F7] px-4 py-3.5 sm:flex-row sm:items-center">
+                              <div className="flex flex-col justify-between gap-2.5 rounded-2xl border border-outline-variant bg-mint px-4 py-3.5 sm:flex-row sm:items-center">
                                 <div className="min-w-0">
-                                  <p className="text-sm font-bold text-[#0B1F17]">
+                                  <p className="text-sm font-bold text-on-surface">
                                     <span>{formatDateId(pk.pickup_date)}</span>
-                                    <span className="mx-1.5 font-normal text-[#80968A]">•</span>
-                                    <span className="text-xs font-medium text-[#5A7065]">
+                                    <span className="mx-1.5 font-normal text-outline">•</span>
+                                    <span className="text-xs font-medium text-on-surface-muted">
                                       Petugas:{' '}
-                                      <strong className="font-semibold text-[#0B1F17]">
+                                      <strong className="font-semibold text-on-surface">
                                         {pk.petugas_name || 'Petugas Desa'}
                                       </strong>
                                     </span>
                                   </p>
                                   {pk.notes && (
-                                    <p className="mt-0.5 text-xs text-[#5A7065]">{pk.notes}</p>
+                                    <p className="mt-0.5 text-xs text-on-surface-muted">{pk.notes}</p>
                                   )}
                                 </div>
                                 <span
                                   className={`inline-flex shrink-0 items-center gap-1.5 self-start rounded-full px-3 py-1 text-xs font-bold sm:self-center ${
                                     isPickedUp
-                                      ? 'bg-[#DDF7E8] text-[#0E5A36]'
-                                      : 'bg-[#FEE2E2] text-[#B91C1C]'
+                                      ? 'bg-status-success-bg text-primary'
+                                      : 'bg-status-danger-bg text-status-danger-text'
                                   }`}
                                 >
                                   <span
                                     className={`h-1.5 w-1.5 rounded-full ${
-                                      isPickedUp ? 'bg-[#10B981]' : 'bg-[#EF4444]'
+                                      isPickedUp ? 'bg-emerald' : 'bg-status-danger-text'
                                     }`}
                                   />
                                   {isPickedUp ? 'Diangkut' : 'Terlewat'}
@@ -310,50 +310,50 @@ export function WargaApp() {
             element={
               <div className="space-y-5">
                 <div>
-                  <h1 className="font-display text-xl font-extrabold text-[#0B1F17] sm:text-2xl">
+                  <h1 className="font-display text-xl font-extrabold text-on-surface sm:text-2xl">
                     Profil &amp; Lokasi Rumah
                   </h1>
-                  <p className="text-xs text-[#5A7065]">
+                  <p className="text-xs text-on-surface-muted">
                     Informasi keanggotaan layanan pengangkutan sampah {villageName}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                  <div className="rounded-3xl border border-emerald-900/5 bg-white p-6 shadow-sm">
+                  <div className="rounded-3xl border border-outline-variant bg-surface p-6 shadow-sm">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF5EE] text-[#0E5A36]">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-surface-muted text-primary">
                         <Truck className="h-4 w-4" />
                       </span>
-                      <h2 className="font-display text-base font-extrabold text-[#0B1F17]">
+                      <h2 className="font-display text-base font-extrabold text-on-surface">
                         Data Pelanggan Warga
                       </h2>
                     </div>
 
                     <dl className="mt-5 space-y-3 text-sm">
-                      <div className="flex justify-between gap-4 border-b border-emerald-900/5 pb-3">
-                        <dt className="text-[#5A7065]">Nama Lengkap</dt>
-                        <dd className="font-bold text-[#0B1F17]">{residentName}</dd>
+                      <div className="flex justify-between gap-4 border-b border-outline-variant pb-3">
+                        <dt className="text-on-surface-muted">Nama Lengkap</dt>
+                        <dd className="font-bold text-on-surface">{residentName}</dd>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-emerald-900/5 pb-3">
-                        <dt className="text-[#5A7065]">Desa Mitra</dt>
-                        <dd className="font-bold text-[#0B1F17]">{villageName}</dd>
+                      <div className="flex justify-between gap-4 border-b border-outline-variant pb-3">
+                        <dt className="text-on-surface-muted">Desa Mitra</dt>
+                        <dd className="font-bold text-on-surface">{villageName}</dd>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-emerald-900/5 pb-3">
-                        <dt className="text-[#5A7065]">Nomor HP / WA</dt>
-                        <dd className="font-mono font-bold text-[#0B1F17] tabular-nums">
+                      <div className="flex justify-between gap-4 border-b border-outline-variant pb-3">
+                        <dt className="text-on-surface-muted">Nomor HP / WA</dt>
+                        <dd className="font-mono font-bold text-on-surface tabular-nums">
                           {profile?.phone || customer?.phone || '-'}
                         </dd>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-emerald-900/5 pb-3">
-                        <dt className="text-[#5A7065]">Alamat &amp; RT/RW</dt>
-                        <dd className="text-right font-bold text-[#0B1F17]">
+                      <div className="flex justify-between gap-4 border-b border-outline-variant pb-3">
+                        <dt className="text-on-surface-muted">Alamat &amp; RT/RW</dt>
+                        <dd className="text-right font-bold text-on-surface">
                           {customer?.address || '-'}
                           {customer?.rt_rw ? ` (${customer.rt_rw})` : ''}
                         </dd>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-emerald-900/5 pb-3">
-                        <dt className="text-[#5A7065]">Kategori Tarif</dt>
-                        <dd className="font-mono font-bold text-[#0E5A36] tabular-nums">
+                      <div className="flex justify-between gap-4 border-b border-outline-variant pb-3">
+                        <dt className="text-on-surface-muted">Kategori Tarif</dt>
+                        <dd className="font-mono font-bold text-primary tabular-nums">
                           {customer?.tariff_name || 'Reguler'}{' '}
                           {customer?.tariff_amount
                             ? `(${formatRupiah(customer.tariff_amount)})`
@@ -361,15 +361,15 @@ export function WargaApp() {
                         </dd>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <dt className="text-[#5A7065]">Status Layanan</dt>
+                        <dt className="text-on-surface-muted">Status Layanan</dt>
                         <dd>
                           <span
                             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
                               customer?.status === 'active'
-                                ? 'bg-[#DDF7E8] text-[#0E5A36]'
+                                ? 'bg-status-success-bg text-primary'
                                 : customer?.status === 'pending'
-                                ? 'bg-amber-100 text-amber-900'
-                                : 'bg-red-100 text-red-700'
+                                ? 'bg-status-warning-text/10 text-status-warning-text'
+                                : 'bg-status-danger-text/10 text-status-danger-text'
                             }`}
                           >
                             {customer?.status === 'active'
@@ -383,21 +383,21 @@ export function WargaApp() {
                     </dl>
                   </div>
 
-                  <div className="rounded-3xl border border-emerald-900/5 bg-white p-6 shadow-sm">
+                  <div className="rounded-3xl border border-outline-variant bg-surface p-6 shadow-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 className="flex items-center gap-2 font-display text-base font-extrabold text-[#0B1F17]">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF5EE] text-[#0E5A36]">
+                      <h2 className="flex items-center gap-2 font-display text-base font-extrabold text-on-surface">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-surface-muted text-primary">
                           <MapPin className="h-4 w-4" />
                         </span>
                         Lokasi Rumah di Peta
                       </h2>
                       {customer?.latitude != null && customer?.longitude != null && (
-                        <span className="rounded-full bg-[#F4F8F6] px-3 py-1 font-mono text-xs font-bold text-[#0E5A36] tabular-nums">
+                        <span className="rounded-full bg-mint px-3 py-1 font-mono text-xs font-bold text-primary tabular-nums">
                           {customer.latitude.toFixed(5)}, {customer.longitude.toFixed(5)}
                         </span>
                       )}
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#5A7065]">
+                    <p className="mt-2 text-xs leading-relaxed text-on-surface-muted">
                       Titik ini digunakan oleh petugas pengangkutan untuk menemukan rumah Anda. Jika
                       perlu koreksi koordinat, hubungi Admin Desa.
                     </p>

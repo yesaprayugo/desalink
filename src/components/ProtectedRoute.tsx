@@ -17,7 +17,7 @@ export function ProtectedRoute({ allowedRoles, children }: ProtectedRouteProps) 
       <div className="flex min-h-screen items-center justify-center bg-mint p-6">
         <div className="flex flex-col items-center gap-3 text-center">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-outline-variant border-t-primary" />
-          <p className="text-sm font-medium text-on-surface-muted">Memuat sesi Desalink...</p>
+          <p className="text-sm font-medium text-on-surface-muted">Memuat sesi DesaLink...</p>
         </div>
       </div>
     );

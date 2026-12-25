@@ -55,7 +55,7 @@ function getPartnerComputedState(
   if (village.subscription_status === 'suspended') {
     return {
       state: 'suspended',
-      label: 'Suspended',
+      label: 'Ditangguhkan',
       cls: 'bg-status-danger-bg text-status-danger-text',
       nextDue: unpaidInvoice?.due_date || village.subscription_expires_at || null,
     };
@@ -280,8 +280,8 @@ export function SuperAdminBilling({
     try {
       await updateVillageSubscriptionStatus(village.id, nextStatus);
       showToast(
-        nextStatus === 'suspended' ? 'Desa Ditangguhkan (Suspended)' : 'Desa Diaktifkan Kembali',
-        `${village.name} kini berstatus ${nextStatus === 'suspended' ? 'Suspended' : 'Aktif'}.`
+        nextStatus === 'suspended' ? 'Desa Ditangguhkan' : 'Desa Diaktifkan Kembali',
+        `${village.name} kini berstatus ${nextStatus === 'suspended' ? 'Ditangguhkan' : 'Aktif'}.`
       );
       await onRefresh();
     } catch (err) {
@@ -324,7 +324,7 @@ export function SuperAdminBilling({
   return (
     <div className="space-y-6">
       {migrationNeeded && (
-        <div className="rounded-2xl border border-amber-300 bg-status-warning-bg p-4 text-xs text-status-warning-text">
+        <div className="rounded-2xl border border-status-warning-text/20 bg-status-warning-bg p-4 text-xs text-status-warning-text">
           <p className="font-display text-sm font-bold">
             Tabel <code className="font-mono">village_invoices</code> belum ditemukan di Supabase
           </p>
@@ -363,7 +363,7 @@ export function SuperAdminBilling({
 
         <div className="rounded-3xl border border-outline-variant bg-surface p-5">
           <div className="flex items-center justify-between text-on-surface-muted">
-            <span className="text-xs font-semibold">Menunggak / Suspended</span>
+            <span className="text-xs font-semibold">Menunggak / Ditangguhkan</span>
             <AlertTriangle className="h-4 w-4 text-status-danger-text" />
           </div>
           <p className="mt-2 font-mono text-3xl font-extrabold text-status-danger-text tabular-nums">
@@ -413,7 +413,7 @@ export function SuperAdminBilling({
             className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-primary px-4 text-xs font-bold text-on-primary transition hover:bg-primary/90"
           >
             <CalendarPlus className="h-4 w-4 text-lime" />
-            Generate Tagihan Bulanan
+            Terbitkan Tagihan Bulanan
           </button>
         </div>
       </div>
@@ -489,7 +489,7 @@ export function SuperAdminBilling({
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[36px] items-center gap-1 rounded-xl border border-outline-variant bg-mint px-2.5 text-xs font-bold text-primary transition hover:border-emerald"
+                          className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-outline-variant bg-mint px-2.5 text-xs font-bold text-primary transition hover:border-emerald"
                         >
                           <MessageCircle className="h-3.5 w-3.5 text-emerald" />
                           Pengingat WA
@@ -500,7 +500,7 @@ export function SuperAdminBilling({
                             type="button"
                             disabled={Boolean(rowBusy)}
                             onClick={() => handleMarkManualPaid(unpaidInvoice)}
-                            className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-emerald px-2.5 text-xs font-bold text-on-emerald transition hover:bg-emerald/90 disabled:opacity-60"
+                            className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-emerald px-2.5 text-xs font-bold text-on-emerald transition hover:bg-emerald/90 disabled:opacity-60"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             Tandai Lunas
@@ -511,7 +511,7 @@ export function SuperAdminBilling({
                           type="button"
                           disabled={Boolean(rowBusy)}
                           onClick={() => handleToggleSuspend(village)}
-                          className={`inline-flex min-h-[36px] items-center gap-1 rounded-xl px-2.5 text-xs font-bold transition disabled:opacity-60 ${
+                          className={`inline-flex min-h-[40px] items-center gap-1 rounded-xl px-2.5 text-xs font-bold transition disabled:opacity-60 ${
                             isSuspended
                               ? 'bg-primary text-on-primary hover:bg-primary/90'
                               : 'bg-status-danger-bg text-status-danger-text hover:opacity-85'
@@ -525,7 +525,7 @@ export function SuperAdminBilling({
                           ) : (
                             <>
                               <PauseCircle className="h-3.5 w-3.5" />
-                              Suspend
+                              Tangguhkan
                             </>
                           )}
                         </button>
@@ -616,7 +616,7 @@ export function SuperAdminBilling({
                           type="button"
                           disabled={busyId === inv.id}
                           onClick={() => handleMarkManualPaid(inv)}
-                          className="inline-flex min-h-[34px] items-center gap-1 rounded-xl bg-emerald px-3 text-xs font-bold text-on-emerald hover:bg-emerald/90 disabled:opacity-60"
+                          className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-emerald px-3 text-xs font-bold text-on-emerald hover:bg-emerald/90 disabled:opacity-60"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           Lunas Manual
@@ -727,7 +727,7 @@ export function SuperAdminBilling({
           >
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-bold text-on-surface">
-                Generate Tagihan Bulanan Mitra
+                Terbitkan Tagihan Bulanan Mitra
               </h3>
               <button
                 type="button"
@@ -775,7 +775,7 @@ export function SuperAdminBilling({
                   className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-sm font-bold text-on-primary hover:bg-primary/90 disabled:opacity-60"
                 >
                   {generatingMonthly && <Loader2 className="h-4 w-4 animate-spin text-lime" />}
-                  Generate (Rp 250.000/Desa)
+                  Terbitkan (Rp 250.000/Desa)
                 </button>
                 <button
                   type="button"

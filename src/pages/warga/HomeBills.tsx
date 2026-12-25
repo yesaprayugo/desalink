@@ -323,7 +323,7 @@ export function HomeBills({
   return (
     <div className="space-y-4 md:space-y-5">
       {/* 1. HERO BANNER (FULL WIDTH LUSH GREEN VILLAGE PHOTO + LEFT-TO-TRANSPARENT OVERLAY) */}
-      <section className="relative overflow-hidden rounded-2xl bg-[#0E5A36] shadow-sm sm:rounded-3xl">
+      <section className="relative overflow-hidden rounded-2xl bg-primary shadow-sm sm:rounded-3xl">
         {/* Foto Lanskap Desa Hijau */}
         <img
           src="/images/hero-village-bg.jpg"
@@ -337,18 +337,18 @@ export function HomeBills({
         {/* Gradient Overlay: Gelap hijau hutan di kiri -> transparan di kanan */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A4227]/95 via-[#0E5A36]/82 to-[#0E5A36]/15 sm:via-[#0E5A36]/75 sm:to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-surface-deep/95 via-primary/82 to-primary/15 sm:via-primary/75 sm:to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#072E1B]/55 via-transparent to-transparent sm:hidden"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-deep/55 via-transparent to-transparent sm:hidden"
         />
 
         {/* Konten Kiri */}
         <div className="relative z-10 flex flex-col justify-center px-5 py-6 sm:px-8 sm:py-9 md:min-h-[210px]">
           <div className="max-w-xl">
-            <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C6F66D] sm:text-base">
-              <Leaf className="h-4 w-4 fill-[#A3E635]/25 text-[#A3E635]" />
+            <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-lime sm:text-base">
+              <Leaf className="h-4 w-4 fill-lime/25 text-lime" />
               Selamat Datang,
             </p>
             <h1 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-white drop-shadow-xs sm:text-4xl">
@@ -360,15 +360,15 @@ export function HomeBills({
 
             {/* Glassmorphism Pills — Mobile: 1 badge desa; Desktop: 2 badges berdampingan */}
             <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#052616]/55 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
-                <Home className="h-3.5 w-3.5 text-[#A3E635]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-surface-deep/55 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                <Home className="h-3.5 w-3.5 text-lime" />
                 <span className="hidden sm:inline">Terdaftar di:</span>
                 <strong className="font-bold">{villageName}</strong>
               </span>
 
               {registeredSince && (
-                <span className="hidden items-center gap-2 rounded-full border border-white/20 bg-[#052616]/55 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md sm:inline-flex">
-                  <CalendarDays className="h-3.5 w-3.5 text-[#A3E635]" />
+                <span className="hidden items-center gap-2 rounded-full border border-white/20 bg-surface-deep/55 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md sm:inline-flex">
+                  <CalendarDays className="h-3.5 w-3.5 text-lime" />
                   <span>
                     Sejak: <strong className="font-bold">{formatDateId(registeredSince)}</strong>
                   </span>
@@ -376,7 +376,7 @@ export function HomeBills({
               )}
 
               {customer?.status === 'pending' && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-500/25 px-3 py-1.5 text-xs font-bold text-amber-100 backdrop-blur-md">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-status-warning-text/20 bg-amber-500/25 px-3 py-1.5 text-xs font-bold text-amber-100 backdrop-blur-md">
                   <Clock className="h-3.5 w-3.5" />
                   Menunggu Verifikasi
                 </span>
@@ -388,15 +388,15 @@ export function HomeBills({
 
       {/* BANNER STATUS VERIFIKASI AKUN (CONDITIONAL) */}
       {customer?.status === 'pending' && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-[#FFF9E6] px-4 py-3.5 text-amber-950 shadow-2xs sm:px-5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFE8B3] text-[#B45309]">
+        <div className="flex items-start gap-3 rounded-2xl border border-status-warning-text/20 bg-status-warning-bg px-4 py-3.5 text-status-warning-text shadow-2xs sm:px-5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-status-warning-text/15 text-status-warning-text">
             <Clock className="h-4 w-4" />
           </span>
           <div>
             <p className="font-display text-sm font-bold">
               Akun Menunggu Verifikasi Admin Desa
             </p>
-            <p className="mt-0.5 text-xs leading-relaxed text-amber-900/85">
+            <p className="mt-0.5 text-xs leading-relaxed text-status-warning-text">
               Pendaftaran dan titik lokasi rumah Anda telah diterima. Setelah Admin Desa menyetujui
               akun Anda, jadwal pengangkutan dan tagihan bulanan akan aktif otomatis.
             </p>
@@ -405,13 +405,13 @@ export function HomeBills({
       )}
 
       {customer?.status === 'rejected' && (
-        <div className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3.5 text-red-950 shadow-2xs sm:px-5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+        <div className="flex items-start gap-3 rounded-2xl border border-status-danger-text/20 bg-status-danger-bg px-4 py-3.5 text-status-danger-text shadow-2xs sm:px-5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-status-danger-text/10 text-status-danger-text">
             <AlertTriangle className="h-4 w-4" />
           </span>
           <div>
             <p className="font-display text-sm font-bold">Pendaftaran Belum Disetujui</p>
-            <p className="mt-0.5 text-xs leading-relaxed text-red-900/85">
+            <p className="mt-0.5 text-xs leading-relaxed text-status-danger-text">
               Silakan hubungi Admin Desa setempat untuk memastikan alamat dan cakupan layanan
               pengangkutan di wilayah RT/RW Anda.
             </p>
@@ -423,22 +423,22 @@ export function HomeBills({
       {activeUnpaidBill?.billing_state === 'due_soon' && (
         <div
           role="alert"
-          className="rounded-2xl border border-[#F3E1A7] bg-[#FFF9E6] px-4 py-3.5 shadow-2xs sm:px-5 sm:py-4"
+          className="rounded-2xl border border-status-warning-text/20 bg-status-warning-bg px-4 py-3.5 shadow-2xs sm:px-5 sm:py-4"
         >
           {/* Mobile Compact Single-Row Layout (< 768px) */}
           <div className="flex items-center justify-between gap-2.5 md:hidden">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFE6A8] text-[#B45309]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-status-warning-text/15 text-status-warning-text">
                 <Clock className="h-4 w-4" />
               </span>
-              <p className="truncate font-display text-xs font-extrabold text-[#1E2923]">
+              <p className="font-display text-xs font-extrabold text-on-surface">
                 Tagihan Segera Jatuh Tempo
               </p>
             </div>
             <button
               type="button"
               onClick={() => onSelectInvoice(activeUnpaidBill)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FDE68A] px-3 py-1 font-mono text-[11px] font-bold text-[#92400E] transition hover:bg-[#FCD34D]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-status-warning-text/15 px-3 py-1 font-mono text-[11px] font-bold text-status-warning-text transition hover:bg-status-warning-text/25"
             >
               {activeUnpaidBill.days_until_due <= 0
                 ? 'Hari ini'
@@ -450,27 +450,27 @@ export function HomeBills({
           {/* Desktop Full Alert Bar (>= 768px) */}
           <div className="hidden items-center justify-between gap-4 md:flex">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFE8B3] text-[#C26A0A]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-status-warning-text/15 text-status-warning-text">
                 <Clock className="h-5 w-5" />
               </span>
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <p className="font-display text-sm font-extrabold text-[#17261E]">
+                  <p className="font-display text-sm font-extrabold text-on-surface">
                     Tagihan Segera Jatuh Tempo
                   </p>
-                  <span className="rounded-full bg-[#FDE68A] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#92400E] tabular-nums">
+                  <span className="rounded-full bg-status-warning-text/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-status-warning-text tabular-nums">
                     {activeUnpaidBill.days_until_due <= 0
                       ? 'Hari ini'
                       : `${activeUnpaidBill.days_until_due} hari lagi`}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-[#595136]">
+                <p className="mt-0.5 text-xs text-status-warning-text">
                   Invoice{' '}
-                  <span className="font-mono font-semibold text-[#17261E]">
+                  <span className="font-mono font-semibold text-on-surface">
                     {activeUnpaidBill.invoice_number}
                   </span>{' '}
                   jatuh tempo pada{' '}
-                  <strong className="font-semibold text-[#17261E]">
+                  <strong className="font-semibold text-on-surface">
                     {formatDateId(activeUnpaidBill.due_date)}
                   </strong>
                   . Selesaikan pembayaran online via Midtrans atau tunai ke petugas agar layanan
@@ -482,7 +482,7 @@ export function HomeBills({
             <button
               type="button"
               onClick={() => onSelectInvoice(activeUnpaidBill)}
-              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border border-[#EDD89E] bg-white px-4 text-xs font-bold text-[#17261E] shadow-2xs transition hover:border-[#0E5A36]/30 hover:bg-[#FFFDF6]"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-2xl border border-status-warning-text/20 bg-surface px-4 text-xs font-bold text-on-surface shadow-2xs transition hover:border-primary/30 hover:bg-mint"
             >
               Lihat Detail
               <ArrowRight className="h-3.5 w-3.5" />
@@ -494,22 +494,22 @@ export function HomeBills({
       {activeUnpaidBill?.billing_state === 'overdue' && (
         <div
           role="alert"
-          className="rounded-2xl border border-red-200 bg-[#FFF1F2] px-4 py-3.5 shadow-2xs sm:px-5 sm:py-4"
+          className="rounded-2xl border border-status-danger-text/20 bg-status-danger-bg px-4 py-3.5 shadow-2xs sm:px-5 sm:py-4"
         >
           {/* Mobile Compact Single-Row */}
           <div className="flex items-center justify-between gap-2.5 md:hidden">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-status-danger-text/10 text-status-danger-text">
                 <AlertTriangle className="h-4 w-4" />
               </span>
-              <p className="truncate font-display text-xs font-extrabold text-red-950">
+              <p className="font-display text-xs font-extrabold text-status-danger-text">
                 Tagihan Menunggak
               </p>
             </div>
             <button
               type="button"
               onClick={() => onSelectInvoice(activeUnpaidBill)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-200 px-3 py-1 font-mono text-[11px] font-bold text-red-900"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-status-danger-text/10 px-3 py-1 font-mono text-[11px] font-bold text-status-danger-text"
             >
               +{Math.abs(activeUnpaidBill.days_until_due)} hari
               <ArrowRight className="h-3 w-3" />
@@ -519,19 +519,19 @@ export function HomeBills({
           {/* Desktop Full Alert Bar */}
           <div className="hidden items-center justify-between gap-4 md:flex">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-status-danger-text/10 text-status-danger-text">
                 <AlertTriangle className="h-5 w-5" />
               </span>
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <p className="font-display text-sm font-extrabold text-red-950">
+                  <p className="font-display text-sm font-extrabold text-status-danger-text">
                     Tagihan Melewati Jatuh Tempo (Menunggak)
                   </p>
-                  <span className="rounded-full bg-red-200/90 px-2.5 py-0.5 font-mono text-[11px] font-bold text-red-900 tabular-nums">
+                  <span className="rounded-full bg-status-danger-text/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-status-danger-text tabular-nums">
                     Terlambat {Math.abs(activeUnpaidBill.days_until_due)} hari
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-red-900/85">
+                <p className="mt-0.5 text-xs text-status-danger-text">
                   Invoice{' '}
                   <span className="font-mono font-semibold">{activeUnpaidBill.invoice_number}</span>{' '}
                   jatuh tempo pada <strong>{formatDateId(activeUnpaidBill.due_date)}</strong>. Mohon
@@ -543,7 +543,7 @@ export function HomeBills({
             <button
               type="button"
               onClick={() => onSelectInvoice(activeUnpaidBill)}
-              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border border-red-200 bg-white px-4 text-xs font-bold text-red-900 shadow-2xs transition hover:bg-red-50"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-2xl border border-status-danger-text/20 bg-surface px-4 text-xs font-bold text-status-danger-text shadow-2xs transition hover:bg-status-danger-bg"
             >
               Lihat Detail
               <ArrowRight className="h-3.5 w-3.5" />
@@ -554,18 +554,18 @@ export function HomeBills({
 
       {/* BANNER INFORMASI TRANSAKSI PENDING MIDTRANS */}
       {pendingOrder && activeUnpaidBill && (
-        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#0E5A36]/20 bg-white px-4 py-3.5 shadow-sm sm:flex-row sm:items-center sm:px-5">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-primary/20 bg-surface px-4 py-3.5 shadow-sm sm:flex-row sm:items-center sm:px-5">
           <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF5EE] text-[#0E5A36]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-muted text-primary">
               <Info className="h-4 w-4" />
             </span>
             <div>
-              <p className="font-display text-sm font-bold text-[#0B1F17]">
+              <p className="font-display text-sm font-bold text-on-surface">
                 Menunggu penyelesaian pembayaran Anda...
               </p>
-              <p className="mt-0.5 text-xs text-[#5A7065]">
+              <p className="mt-0.5 text-xs text-on-surface-muted">
                 Order ID:{' '}
-                <span className="font-mono font-semibold text-[#0E5A36] tabular-nums">
+                <span className="font-mono font-semibold text-primary tabular-nums">
                   {pendingOrder.orderId}
                 </span>{' '}
                 · Total{' '}
@@ -579,7 +579,7 @@ export function HomeBills({
             type="button"
             disabled={refreshingStatus}
             onClick={handleManualRefresh}
-            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-emerald-900/15 bg-[#F4F7F5] px-4 text-xs font-bold text-[#0E5A36] transition hover:bg-[#EAF5EE] disabled:opacity-60"
+            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-2xl border border-outline-variant bg-mint px-4 text-xs font-bold text-primary transition hover:bg-surface-muted disabled:opacity-60"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshingStatus ? 'animate-spin' : ''}`} />
             Periksa Status
@@ -592,13 +592,13 @@ export function HomeBills({
         {/* LEFT COLUMN: ACTIVE BILL CARD (TAGIHAN AKTIF) */}
         <div className="flex flex-col lg:col-span-7">
           {activeUnpaidBill ? (
-            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-emerald-900/5 bg-white shadow-sm sm:rounded-3xl">
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface shadow-sm sm:rounded-3xl">
               {/* Deep Forest Green Card Header */}
-              <div className="bg-gradient-to-r from-[#0E5A36] to-[#146C43] px-5 py-4 text-white sm:px-6 sm:py-5">
+              <div className="bg-gradient-to-r from-primary to-primary/90 px-5 py-4 text-white sm:px-6 sm:py-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-xs">
-                      <FileText className="h-5 w-5 text-[#A3E635]" />
+                      <FileText className="h-5 w-5 text-lime" />
                     </div>
                     <div>
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-white/80">
@@ -614,9 +614,9 @@ export function HomeBills({
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold shadow-2xs ${
                       activeUnpaidBill.billing_state === 'overdue'
-                        ? 'bg-red-500 text-white'
+                        ? 'bg-status-danger-text text-white'
                         : activeUnpaidBill.billing_state === 'due_soon'
-                        ? 'bg-[#A3E635] text-[#121F00]'
+                        ? 'bg-lime text-on-lime'
                         : 'bg-white/20 text-white'
                     }`}
                   >
@@ -636,24 +636,24 @@ export function HomeBills({
                   {/* Top Row: Total Amount & Due Date Chip */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs font-medium text-[#5A7065]">Total Bayar Online</p>
-                      <p className="mt-0.5 font-mono text-3xl font-extrabold tracking-tight text-[#0B1F17] tabular-nums sm:text-[2.35rem]">
+                      <p className="text-xs font-medium text-on-surface-muted">Total Bayar Online</p>
+                      <p className="mt-0.5 font-mono text-3xl font-extrabold tracking-tight text-on-surface tabular-nums sm:text-[2.35rem]">
                         {formatRupiah(activeGrossTotal)}
                       </p>
                     </div>
 
-                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-emerald-900/5 bg-[#F2F7F4] px-3.5 py-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[#0E5A36] shadow-2xs">
+                    <div className="inline-flex items-center gap-2.5 rounded-2xl border border-outline-variant bg-mint px-3.5 py-2.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-surface text-primary shadow-2xs">
                         <CalendarDays className="h-4 w-4" />
                       </span>
                       <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-wide text-[#5A7065]">
+                        <p className="text-[10px] font-semibold uppercase tracking-wide text-on-surface-muted">
                           Jatuh Tempo
                         </p>
-                        <p className="font-mono text-xs font-bold text-[#0B1F17] tabular-nums sm:hidden">
+                        <p className="font-mono text-xs font-bold text-on-surface tabular-nums sm:hidden">
                           {formatShortDateId(activeUnpaidBill.due_date)}
                         </p>
-                        <p className="hidden font-mono text-xs font-bold text-[#0B1F17] tabular-nums sm:block">
+                        <p className="hidden font-mono text-xs font-bold text-on-surface tabular-nums sm:block">
                           {formatDateId(activeUnpaidBill.due_date)}
                         </p>
                       </div>
@@ -661,32 +661,32 @@ export function HomeBills({
                   </div>
 
                   {/* Itemized Breakdown Box */}
-                  <div className="mt-5 space-y-3 rounded-2xl border border-emerald-900/5 bg-[#F4F8F6] p-4 text-sm">
+                  <div className="mt-5 space-y-3 rounded-2xl border border-outline-variant bg-mint p-4 text-sm">
                     <div className="flex items-center justify-between gap-4">
-                      <span className="inline-flex items-center gap-2.5 text-[#374C41]">
-                        <Home className="h-4 w-4 text-[#146C43]" />
+                      <span className="inline-flex items-center gap-2.5 text-on-surface-muted">
+                        <Home className="h-4 w-4 text-primary" />
                         Pokok Iuran Sampah
                       </span>
-                      <span className="font-mono font-bold text-[#0B1F17] tabular-nums">
+                      <span className="font-mono font-bold text-on-surface tabular-nums">
                         {formatRupiah(activeUnpaidBill.amount)}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between gap-4">
-                      <span className="inline-flex items-center gap-2.5 text-[#374C41]">
-                        <ShieldCheck className="h-4 w-4 text-[#146C43]" />
+                      <span className="inline-flex items-center gap-2.5 text-on-surface-muted">
+                        <ShieldCheck className="h-4 w-4 text-primary" />
                         Biaya Admin Online
                       </span>
-                      <span className="font-mono font-bold text-[#0B1F17] tabular-nums">
+                      <span className="font-mono font-bold text-on-surface tabular-nums">
                         {formatRupiah(activeAdminFee)}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-4 border-t border-emerald-900/10 pt-3">
-                      <span className="font-display font-extrabold text-[#0B1F17]">
+                    <div className="flex items-center justify-between gap-4 border-t border-outline-variant pt-3">
+                      <span className="font-display font-extrabold text-on-surface">
                         Total Pembayaran
                       </span>
-                      <span className="font-mono text-base font-extrabold text-[#0E5A36] tabular-nums">
+                      <span className="font-mono text-base font-extrabold text-primary tabular-nums">
                         {formatRupiah(activeGrossTotal)}
                       </span>
                     </div>
@@ -694,20 +694,20 @@ export function HomeBills({
 
                   {/* 4 Payment Method Chips */}
                   <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-900/10 bg-white px-3 py-2 text-xs font-bold text-[#0B1F17] shadow-2xs">
-                      <QrCode className="h-3.5 w-3.5 text-[#0E5A36]" />
+                    <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3 py-2 text-xs font-bold text-on-surface shadow-2xs">
+                      <QrCode className="h-3.5 w-3.5 text-primary" />
                       QRIS
                     </span>
-                    <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-900/10 bg-white px-3 py-2 text-xs font-bold text-[#0B1F17] shadow-2xs">
-                      <Landmark className="h-3.5 w-3.5 text-[#0E5A36]" />
+                    <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3 py-2 text-xs font-bold text-on-surface shadow-2xs">
+                      <Landmark className="h-3.5 w-3.5 text-primary" />
                       Virtual Account
                     </span>
-                    <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-900/10 bg-white px-3 py-2 text-xs font-bold text-[#0B1F17] shadow-2xs">
-                      <Wallet className="h-3.5 w-3.5 text-[#0E5A36]" />
+                    <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3 py-2 text-xs font-bold text-on-surface shadow-2xs">
+                      <Wallet className="h-3.5 w-3.5 text-primary" />
                       E-Wallet
                     </span>
-                    <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-900/10 bg-white px-3 py-2 text-xs font-bold text-[#0B1F17] shadow-2xs">
-                      <BarChart3 className="h-3.5 w-3.5 text-sky-600" />
+                    <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3 py-2 text-xs font-bold text-on-surface shadow-2xs">
+                      <BarChart3 className="h-3.5 w-3.5 text-primary" />
                       Midtrans
                     </span>
                   </div>
@@ -720,7 +720,7 @@ export function HomeBills({
                       type="button"
                       disabled={payingBillId === activeUnpaidBill.id}
                       onClick={() => handlePayNow(activeUnpaidBill)}
-                      className="inline-flex min-h-[50px] w-full flex-1 items-center justify-center gap-2 rounded-2xl bg-[#A3E635] px-5 text-sm font-extrabold text-[#121F00] shadow-sm transition hover:brightness-95 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 sm:bg-[#0E5A36] sm:text-white sm:hover:bg-[#146C43]"
+                      className="inline-flex min-h-[48px] w-full flex-1 items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-sm font-semibold text-on-primary transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {payingBillId === activeUnpaidBill.id ? (
                         <>
@@ -739,18 +739,18 @@ export function HomeBills({
                     <button
                       type="button"
                       onClick={() => onSelectInvoice(activeUnpaidBill)}
-                      className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl border border-emerald-900/15 bg-white px-5 text-sm font-bold text-[#0B1F17] transition hover:border-[#0E5A36]/40 hover:bg-[#F4F8F6] sm:w-auto sm:min-w-[168px]"
+                      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-outline-variant bg-surface px-5 text-sm font-bold text-on-surface transition hover:border-primary/40 hover:bg-mint sm:w-auto sm:min-w-[168px]"
                     >
-                      <Receipt className="h-4 w-4 text-[#0E5A36]" />
+                      <Receipt className="h-4 w-4 text-primary" />
                       Lihat Invoice
                     </button>
                   </div>
 
-                  <p className="flex items-start gap-2 text-xs leading-relaxed text-[#5A7065]">
-                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6A8376]" />
+                  <p className="flex items-start gap-2 text-xs leading-relaxed text-on-surface-muted">
+                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-on-surface-muted" />
                     <span>
                       Tersedia juga pembayaran{' '}
-                      <strong className="font-semibold text-[#0B1F17]">
+                      <strong className="font-semibold text-on-surface">
                         tunai tanpa biaya admin
                       </strong>{' '}
                       ({formatRupiah(activeUnpaidBill.amount)}) di kantor desa atau petugas
@@ -762,15 +762,15 @@ export function HomeBills({
             </div>
           ) : latestPaidBill ? (
             /* PAID CONFIRMATION CARD (GREEN VILLAGE STYLE) */
-            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-emerald-900/5 bg-white shadow-sm sm:rounded-3xl">
-              <div className="bg-gradient-to-r from-[#0E5A36] to-[#146C43] px-5 py-4 text-white sm:px-6 sm:py-5">
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface shadow-sm sm:rounded-3xl">
+              <div className="bg-gradient-to-r from-primary to-primary/90 px-5 py-4 text-white sm:px-6 sm:py-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15">
-                      <CheckCircle2 className="h-6 w-6 text-[#A3E635]" />
+                      <CheckCircle2 className="h-6 w-6 text-lime" />
                     </div>
                     <div>
-                      <p className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A3E635]">
+                      <p className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-lime">
                         <Sparkles className="h-3 w-3" />
                         Pembayaran Terkonfirmasi
                       </p>
@@ -779,7 +779,7 @@ export function HomeBills({
                       </h2>
                     </div>
                   </div>
-                  <span className="rounded-full bg-[#A3E635] px-3.5 py-1 text-xs font-extrabold text-[#121F00]">
+                  <span className="rounded-full bg-lime px-3.5 py-1 text-xs font-extrabold text-on-lime">
                     {formatPeriod(latestPaidBill.month, latestPaidBill.year)}
                   </span>
                 </div>
@@ -787,18 +787,18 @@ export function HomeBills({
 
               <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                 <div>
-                  <p className="text-sm leading-relaxed text-[#5A7065]">
+                  <p className="text-sm leading-relaxed text-on-surface-muted">
                     Terima kasih telah berkontribusi menjaga kebersihan lingkungan{' '}
-                    <strong className="font-semibold text-[#0B1F17]">{villageName}</strong>.
+                    <strong className="font-semibold text-on-surface">{villageName}</strong>.
                     Berikut bukti pembayaran terakhir Anda:
                   </p>
 
-                  <div className="mt-5 rounded-2xl border border-emerald-900/5 bg-[#F4F8F6] p-4">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-emerald-900/10 pb-3">
-                      <span className="text-xs font-semibold text-[#5A7065]">
+                  <div className="mt-5 rounded-2xl border border-outline-variant bg-mint p-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-outline-variant pb-3">
+                      <span className="text-xs font-semibold text-on-surface-muted">
                         Total Dibayarkan ({latestPaidBill.invoice_number})
                       </span>
-                      <span className="font-mono text-2xl font-extrabold text-[#0E5A36] tabular-nums">
+                      <span className="font-mono text-2xl font-extrabold text-primary tabular-nums">
                         {formatRupiah(
                           latestPaidBill.amount + (latestPaidBill.payment_admin_fee ?? 0)
                         )}
@@ -806,25 +806,25 @@ export function HomeBills({
                     </div>
 
                     <dl className="mt-3.5 grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-3">
-                      <div className="rounded-xl bg-white p-3 shadow-2xs">
-                        <dt className="text-[#5A7065]">Tanggal Bayar</dt>
-                        <dd className="mt-1 font-bold text-[#0B1F17] tabular-nums">
+                      <div className="rounded-xl bg-surface p-3 shadow-2xs">
+                        <dt className="text-on-surface-muted">Tanggal Bayar</dt>
+                        <dd className="mt-1 font-bold text-on-surface tabular-nums">
                           {latestPaidBill.paid_at
                             ? formatDateId(latestPaidBill.paid_at)
                             : formatDateId(latestPaidBill.due_date)}
                         </dd>
                       </div>
-                      <div className="rounded-xl bg-white p-3 shadow-2xs">
-                        <dt className="text-[#5A7065]">Metode</dt>
-                        <dd className="mt-1 font-bold text-[#0E5A36]">
+                      <div className="rounded-xl bg-surface p-3 shadow-2xs">
+                        <dt className="text-on-surface-muted">Metode</dt>
+                        <dd className="mt-1 font-bold text-primary">
                           {latestPaidBill.payment_method === 'online'
                             ? 'Online (Midtrans)'
                             : 'Tunai via Petugas'}
                         </dd>
                       </div>
-                      <div className="rounded-xl bg-white p-3 shadow-2xs">
-                        <dt className="text-[#5A7065]">Kode Transaksi</dt>
-                        <dd className="mt-1 truncate font-mono font-bold text-[#0B1F17] tabular-nums">
+                      <div className="rounded-xl bg-surface p-3 shadow-2xs">
+                        <dt className="text-on-surface-muted">Kode Transaksi</dt>
+                        <dd className="mt-1 truncate font-mono font-bold text-on-surface tabular-nums">
                           {latestPaidBill.payment_code || '—'}
                         </dd>
                       </div>
@@ -836,14 +836,14 @@ export function HomeBills({
                   <button
                     type="button"
                     onClick={() => onSelectInvoice(latestPaidBill)}
-                    className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#0E5A36] px-5 text-sm font-bold text-white transition hover:bg-[#146C43]"
+                    className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-sm font-bold text-white transition hover:bg-primary/90"
                   >
-                    <Receipt className="h-4 w-4 text-[#A3E635]" />
+                    <Receipt className="h-4 w-4 text-lime" />
                     Lihat Invoice Digital
                   </button>
                   <Link
                     to="/warga/riwayat"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-emerald-900/15 bg-white px-5 text-sm font-bold text-[#0B1F17] transition hover:bg-[#F4F8F6]"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-outline-variant bg-surface px-5 text-sm font-bold text-on-surface transition hover:bg-mint"
                   >
                     Riwayat Pembayaran
                     <ArrowUpRight className="h-4 w-4" />
@@ -852,14 +852,14 @@ export function HomeBills({
               </div>
             </div>
           ) : (
-            <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-emerald-900/5 bg-white p-8 text-center shadow-sm sm:rounded-3xl">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF5EE] text-[#0E5A36]">
+            <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-outline-variant bg-surface p-8 text-center shadow-sm sm:rounded-3xl">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-muted text-primary">
                 <CheckCircle2 className="h-7 w-7" />
               </div>
-              <h2 className="mt-4 font-display text-lg font-extrabold text-[#0B1F17]">
+              <h2 className="mt-4 font-display text-lg font-extrabold text-on-surface">
                 Belum Ada Tagihan Aktif
               </h2>
-              <p className="mt-1.5 max-w-sm text-sm text-[#5A7065]">
+              <p className="mt-1.5 max-w-sm text-sm text-on-surface-muted">
                 Tagihan iuran sampah bulanan akan muncul otomatis di sini setelah diterbitkan oleh
                 Admin {villageName}.
               </p>
@@ -870,40 +870,40 @@ export function HomeBills({
         {/* RIGHT COLUMN: 3 VERTICALLY STACKED CARDS (lg:col-span-5) */}
         <div className="flex flex-col gap-4 lg:col-span-5">
           {/* CARD 1: NEXT PICKUP SCHEDULE (Jadwal Pengangkutan Berikutnya) */}
-          <div className="rounded-2xl border border-emerald-900/5 bg-white p-5 shadow-sm sm:rounded-3xl">
+          <div className="rounded-2xl border border-outline-variant bg-surface p-5 shadow-sm sm:rounded-3xl">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#EAF5EE] text-[#0E5A36]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-surface-muted text-primary">
                 <CalendarDays className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-display text-base font-extrabold text-[#0B1F17]">
+                <h2 className="font-display text-base font-extrabold text-on-surface">
                   Jadwal Pengangkutan Berikutnya
                 </h2>
-                <p className="text-xs text-[#5A7065]">Rute layanan wilayah rumah Anda</p>
+                <p className="text-xs text-on-surface-muted">Rute layanan wilayah rumah Anda</p>
               </div>
             </div>
 
             {assignedSchedule ? (
-              <div className="mt-4 rounded-2xl border border-emerald-900/5 bg-[#F4F8F6] p-4">
+              <div className="mt-4 rounded-2xl border border-outline-variant bg-mint p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E5A36] px-3 py-1 text-[11px] font-bold text-white">
-                    <Truck className="h-3 w-3 text-[#A3E635]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-[11px] font-bold text-white">
+                    <Truck className="h-3 w-3 text-lime" />
                     {nextPickupBadge || 'Jadwal Rutin'}
                   </span>
-                  <span className="text-[11px] font-semibold text-[#5A7065]">
+                  <span className="text-[11px] font-semibold text-on-surface-muted">
                     Pagi • 07:00–10:00 WIB
                   </span>
                 </div>
 
                 <div className="mt-3 flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0E5A36]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <div>
-                    <p className="font-display text-sm font-extrabold text-[#0B1F17]">
+                    <p className="font-display text-sm font-extrabold text-on-surface">
                       {assignedSchedule.day_of_week}
                     </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#5A7065]">
+                    <p className="mt-0.5 text-xs leading-relaxed text-on-surface-muted">
                       Area:{' '}
-                      <strong className="font-semibold text-[#0B1F17]">
+                      <strong className="font-semibold text-on-surface">
                         {assignedSchedule.area_name}
                       </strong>
                     </p>
@@ -911,9 +911,9 @@ export function HomeBills({
                 </div>
               </div>
             ) : (
-              <div className="mt-4 rounded-2xl border border-dashed border-emerald-900/15 bg-[#F4F8F6] p-4 text-xs text-[#5A7065]">
-                <p className="flex items-center gap-1.5 font-bold text-[#0B1F17]">
-                  <UserCheck className="h-4 w-4 text-[#0E5A36]" />
+              <div className="mt-4 rounded-2xl border border-dashed border-outline-variant bg-mint p-4 text-xs text-on-surface-muted">
+                <p className="flex items-center gap-1.5 font-bold text-on-surface">
+                  <UserCheck className="h-4 w-4 text-primary" />
                   Jadwal Sedang Disiapkan
                 </p>
                 <p className="mt-1 leading-relaxed">
@@ -924,27 +924,27 @@ export function HomeBills({
           </div>
 
           {/* CARD 2: ASSIGNED OFFICER (Petugas Layanan Bertugas) */}
-          <div className="rounded-2xl border border-emerald-900/5 bg-white p-5 shadow-sm sm:rounded-3xl">
+          <div className="rounded-2xl border border-outline-variant bg-surface p-5 shadow-sm sm:rounded-3xl">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF5EE] text-[#0E5A36]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-primary">
                 <Headphones className="h-4 w-4" />
               </span>
-              <h2 className="font-display text-base font-extrabold text-[#0B1F17]">
+              <h2 className="font-display text-base font-extrabold text-on-surface">
                 Petugas Layanan Bertugas
               </h2>
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0E5A36] font-display text-sm font-extrabold text-white shadow-2xs">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary font-display text-sm font-extrabold text-white shadow-2xs">
                   {getInitials(assignedSchedule?.petugas_name || 'Petugas Desa')}
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate font-display text-sm font-extrabold text-[#0B1F17]">
+                  <p className="truncate font-display text-sm font-extrabold text-on-surface">
                     {assignedSchedule?.petugas_name || 'Petugas Lapangan Desa'}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1 font-mono text-xs text-[#5A7065] tabular-nums">
-                    <Phone className="h-3 w-3 shrink-0 text-[#146C43]" />
+                  <p className="mt-0.5 flex items-center gap-1 font-mono text-xs text-on-surface-muted tabular-nums">
+                    <Phone className="h-3 w-3 shrink-0 text-primary" />
                     {formatDisplayPhone(assignedSchedule?.petugas_phone)}
                   </p>
                 </div>
@@ -960,7 +960,7 @@ export function HomeBills({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Hubungi petugas via WhatsApp"
-                  className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full bg-[#D8F5E3] px-3.5 text-xs font-extrabold text-[#0E5A36] transition hover:bg-[#0E5A36] hover:text-white"
+                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-2xl bg-status-success-bg px-3.5 text-xs font-extrabold text-primary transition hover:bg-primary hover:text-white"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   WA
@@ -968,28 +968,28 @@ export function HomeBills({
               )}
             </div>
 
-            <div className="mt-4 flex items-start gap-2 border-t border-emerald-900/5 pt-3.5 text-[11px] leading-relaxed text-[#5A7065]">
-              <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0E5A36]" />
+            <div className="mt-4 flex items-start gap-2 border-t border-outline-variant pt-3.5 text-[11px] leading-relaxed text-on-surface-muted">
+              <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
               <span>
                 Tip: Letakkan kantong sampah terikat rapi di depan rumah sebelum pukul{' '}
-                <strong className="font-bold text-[#0B1F17]">07:00 WIB</strong> pada hari
+                <strong className="font-bold text-on-surface">07:00 WIB</strong> pada hari
                 pengangkutan.
               </span>
             </div>
           </div>
 
           {/* CARD 3: HOUSE LOCATION (Titik Lokasi Rumah) */}
-          <div className="overflow-hidden rounded-2xl border border-emerald-900/5 bg-white shadow-sm sm:rounded-3xl">
+          <div className="overflow-hidden rounded-2xl border border-outline-variant bg-surface shadow-sm sm:rounded-3xl">
             <div className="flex items-start justify-between gap-3 px-5 pb-3.5 pt-5">
               <div className="flex min-w-0 items-start gap-2.5">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EAF5EE] text-[#0E5A36]">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-primary">
                   <MapPin className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <h2 className="font-display text-sm font-extrabold text-[#0B1F17]">
+                  <h2 className="font-display text-sm font-extrabold text-on-surface">
                     Titik Lokasi Rumah
                   </h2>
-                  <p className="mt-0.5 truncate text-xs text-[#5A7065]">
+                  <p className="mt-0.5 truncate text-xs text-on-surface-muted">
                     {customer?.address || 'Alamat belum dilengkapi'}
                     {customer?.rt_rw ? ` · ${customer.rt_rw}` : ''}
                   </p>
@@ -998,7 +998,7 @@ export function HomeBills({
 
               <Link
                 to="/warga/profil"
-                className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border border-emerald-900/10 bg-[#F4F8F6] px-3 text-xs font-bold text-[#0E5A36] transition hover:bg-[#0E5A36] hover:text-white"
+                className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-2xl border border-outline-variant bg-mint px-3 text-xs font-bold text-primary transition hover:bg-primary hover:text-white"
               >
                 Peta
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1006,7 +1006,7 @@ export function HomeBills({
             </div>
 
             {/* Minimalist Stylized Map Graphic Strip */}
-            <div className="relative mx-3 mb-3 flex h-24 items-center justify-between overflow-hidden rounded-2xl border border-emerald-900/5 bg-[#EBF3EE] px-4">
+            <div className="relative mx-3 mb-3 flex h-24 items-center justify-between overflow-hidden rounded-2xl border border-outline-variant bg-surface-muted px-4">
               {/* Background Vector Roads & Parks */}
               <svg
                 aria-hidden="true"
@@ -1025,8 +1025,8 @@ export function HomeBills({
               </svg>
 
               {/* Left Coordinate Pill */}
-              <div className="relative z-10 inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/95 px-3 py-1.5 font-mono text-xs font-bold text-[#0E5A36] shadow-xs tabular-nums">
-                <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+              <div className="relative z-10 inline-flex items-center gap-2 rounded-full border border-outline-variant bg-white/95 px-3 py-1.5 font-mono text-xs font-bold text-primary shadow-xs tabular-nums">
+                <span className="h-2 w-2 rounded-full bg-emerald" />
                 {customer?.latitude != null && customer?.longitude != null
                   ? `${customer.latitude.toFixed(5)}, ${customer.longitude.toFixed(5)}`
                   : 'Koordinat belum ditandai'}
@@ -1039,9 +1039,9 @@ export function HomeBills({
                   target="_blank"
                   rel="noopener noreferrer"
                   title="Buka lokasi rumah di Google Maps"
-                  className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#0E5A36]/15 transition hover:scale-105"
+                  className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-primary/15 transition hover:scale-105"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0E5A36] text-white shadow-md ring-2 ring-white">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-on-primary shadow-md ring-2 ring-white">
                     <Home className="h-4 w-4" />
                   </span>
                 </a>
@@ -1049,9 +1049,9 @@ export function HomeBills({
                 <Link
                   to="/warga/profil"
                   aria-label="Lihat peta di profil"
-                  className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#0E5A36]/15"
+                  className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-primary/15"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0E5A36] text-white shadow-md ring-2 ring-white">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-on-primary shadow-md ring-2 ring-white">
                     <Home className="h-4 w-4" />
                   </span>
                 </Link>
@@ -1062,29 +1062,29 @@ export function HomeBills({
       </div>
 
       {/* 4. BOTTOM SECTION: RECENT PICKUPS CARD (Pengangkutan Terakhir, Full Width) */}
-      <section className="rounded-2xl border border-emerald-900/5 bg-white p-5 shadow-sm sm:rounded-3xl sm:p-6">
+      <section className="rounded-2xl border border-outline-variant bg-surface p-5 shadow-sm sm:rounded-3xl sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#EAF5EE] text-[#0E5A36]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-surface-muted text-primary">
               <Truck className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="font-display text-base font-extrabold text-[#0B1F17] sm:text-lg">
+              <h2 className="font-display text-base font-extrabold text-on-surface sm:text-lg">
                 Pengangkutan Terakhir
               </h2>
-              <p className="text-xs text-[#5A7065]">
+              <p className="text-xs text-on-surface-muted">
                 Catatan {Math.min(pickups.length, 5)} aktivitas pengangkutan terbaru untuk rumah Anda
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-[#F4F7F5] px-3 py-1.5 font-mono text-xs font-bold text-[#4E6359] tabular-nums">
+            <span className="rounded-full bg-mint px-3 py-1.5 font-mono text-xs font-bold text-on-surface-muted tabular-nums">
               {pickups.length} total
             </span>
             <Link
               to="/warga/riwayat"
-              className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[#EAF5EE] px-3.5 text-xs font-bold text-[#0E5A36] transition hover:bg-[#0E5A36] hover:text-white"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-2xl bg-surface-muted px-3.5 text-xs font-bold text-primary transition hover:bg-primary hover:text-white"
             >
               Semua Riwayat
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1093,17 +1093,17 @@ export function HomeBills({
         </div>
 
         {recentPickups.length === 0 ? (
-          <div className="mt-5 rounded-2xl border border-dashed border-emerald-900/15 bg-[#F6F9F7] py-8 text-center">
-            <p className="text-sm font-bold text-[#0B1F17]">
+          <div className="mt-5 rounded-2xl border border-dashed border-outline-variant bg-mint py-8 text-center">
+            <p className="text-sm font-bold text-on-surface">
               Belum ada catatan pengangkutan sampah
             </p>
-            <p className="mt-1 text-xs text-[#5A7065]">
+            <p className="mt-1 text-xs text-on-surface-muted">
               Setiap kali petugas mengangkut sampah di rumah Anda, riwayatnya akan tampil secara
               real-time di sini.
             </p>
           </div>
         ) : (
-          <ol className="relative mt-5 space-y-3 before:absolute before:bottom-6 before:left-[13px] before:top-6 before:w-px before:bg-emerald-900/12">
+          <ol className="relative mt-5 space-y-3 before:absolute before:bottom-6 before:left-[13px] before:top-6 before:w-px before:bg-outline-variant">
             {recentPickups.map((pk) => {
               const isPickedUp = pk.status === 'picked_up';
               return (
@@ -1111,7 +1111,7 @@ export function HomeBills({
                   {/* Circular Timeline Status Icon */}
                   <span
                     className={`absolute left-0.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full ring-4 ring-white ${
-                      isPickedUp ? 'bg-[#10B981] text-white' : 'bg-[#EF4444] text-white'
+                      isPickedUp ? 'bg-emerald text-white' : 'bg-status-danger-text text-white'
                     }`}
                   >
                     {isPickedUp ? (
@@ -1122,33 +1122,33 @@ export function HomeBills({
                   </span>
 
                   {/* Timeline Row Card */}
-                  <div className="flex flex-col justify-between gap-2.5 rounded-2xl border border-emerald-900/5 bg-[#F6F9F7] px-4 py-3.5 transition hover:bg-[#EFF5F1] sm:flex-row sm:items-center">
+                  <div className="flex flex-col justify-between gap-2.5 rounded-2xl border border-outline-variant bg-mint px-4 py-3.5 transition hover:bg-surface-muted sm:flex-row sm:items-center">
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#0B1F17]">
+                      <p className="text-sm font-bold text-on-surface">
                         <span>{formatDateId(pk.pickup_date)}</span>
-                        <span className="mx-1.5 font-normal text-[#80968A]">•</span>
-                        <span className="text-xs font-medium text-[#5A7065]">
+                        <span className="mx-1.5 font-normal text-outline">•</span>
+                        <span className="text-xs font-medium text-on-surface-muted">
                           Petugas:{' '}
-                          <strong className="font-semibold text-[#0B1F17]">
+                          <strong className="font-semibold text-on-surface">
                             {pk.petugas_name || 'Petugas Desa'}
                           </strong>
                         </span>
                       </p>
                       {pk.notes && (
-                        <p className="mt-0.5 text-xs leading-relaxed text-[#5A7065]">{pk.notes}</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-on-surface-muted">{pk.notes}</p>
                       )}
                     </div>
 
                     <span
                       className={`inline-flex shrink-0 items-center gap-1.5 self-start rounded-full px-3 py-1 text-xs font-bold sm:self-center ${
                         isPickedUp
-                          ? 'bg-[#DDF7E8] text-[#0E5A36]'
-                          : 'bg-[#FEE2E2] text-[#B91C1C]'
+                          ? 'bg-status-success-bg text-primary'
+                          : 'bg-status-danger-bg text-status-danger-text'
                       }`}
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          isPickedUp ? 'bg-[#10B981]' : 'bg-[#EF4444]'
+                          isPickedUp ? 'bg-emerald' : 'bg-status-danger-text'
                         }`}
                       />
                       {isPickedUp ? 'Diangkut' : 'Terlewat'}

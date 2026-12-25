@@ -5,7 +5,6 @@ interface LogoutConfirmModalProps {
   open: boolean;
   loading?: boolean;
   userName?: string | null;
-  demoLabel?: string | null;
   onCancel: () => void;
   onConfirm: () => void;
 }
@@ -17,7 +16,6 @@ export function LogoutConfirmModal({
   open,
   loading = false,
   userName,
-  demoLabel,
   onCancel,
   onConfirm,
 }: LogoutConfirmModalProps) {
@@ -58,7 +56,7 @@ export function LogoutConfirmModal({
                 id="logout-confirm-title"
                 className="font-display text-lg font-extrabold text-on-surface"
               >
-                Konfirmasi Logout
+                Keluar dari akun?
               </h2>
               {userName && (
                 <p className="mt-0.5 text-xs text-on-surface-muted">
@@ -80,22 +78,15 @@ export function LogoutConfirmModal({
         </div>
 
         <p className="mt-4 text-sm leading-relaxed text-on-surface-muted">
-          Apakah Anda yakin ingin keluar dari akun ini?
+          Anda perlu masuk lagi untuk membuka dasbor.
         </p>
-
-        {demoLabel && (
-          <div className="mt-3 rounded-2xl border border-outline-variant bg-mint/60 px-3.5 py-2.5 text-xs text-primary">
-            Sesi demo <span className="font-bold">{demoLabel}</span> dan cookie login akan dibersihkan
-            saat Anda keluar.
-          </div>
-        )}
 
         <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
           <button
             type="button"
             disabled={loading}
             onClick={onCancel}
-            className="inline-flex min-h-[46px] items-center justify-center rounded-2xl border border-outline-variant bg-surface px-5 text-sm font-semibold text-on-surface transition hover:bg-surface-muted disabled:opacity-50"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-outline-variant bg-surface px-5 text-sm font-semibold text-on-surface transition hover:bg-surface-muted disabled:opacity-50"
           >
             Batal
           </button>
@@ -103,17 +94,17 @@ export function LogoutConfirmModal({
             type="button"
             disabled={loading}
             onClick={onConfirm}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-status-danger-text px-5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-status-danger-text px-5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60"
           >
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Mengakhiri Sesi...
+                Sedang keluar...
               </>
             ) : (
               <>
                 <LogOut className="h-4 w-4" />
-                Ya, Logout
+                Keluar
               </>
             )}
           </button>

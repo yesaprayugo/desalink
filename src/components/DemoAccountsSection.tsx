@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Loader2, Zap } from 'lucide-react';
+import { Loader2, LogIn, Zap } from 'lucide-react';
 import { getHomePathForRole, useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import type { DemoAccount } from '../lib/demoAccounts';
+import type { DemoAccount } from '../data/demoAccounts';
 import type { UserRole } from '../types/database';
-import { ROLE_LOGINS } from './auth/roleLogins';
+import { getRoleLogin, ROLE_LOGINS } from './auth/roleLogins';
 
 interface DemoAccountsSectionProps {
   currentRole?: UserRole;
@@ -15,7 +15,10 @@ interface DemoAccountsSectionProps {
 
 const DEMO_ACCOUNTS_ENABLED = __DESALINK_DEMO_ACCOUNTS_ENABLED__;
 
-/** Tombol masuk cepat: satu klik untuk masuk sebagai akun demo tiap peran. */
+/**
+ * Masuk cepat satu klik: satu akun utama tiap peran, lalu daftar semua akun demo
+ * milik peran halaman ini bila tersedia lebih dari satu.
+ */
 export function DemoAccountsSection({
   currentRole,
   disabled = false,
@@ -24,7 +27,7 @@ export function DemoAccountsSection({
   const navigate = useNavigate();
   const { signIn } = useAuth();
   const { showToast } = useToast();
-  const [activeRole, setActiveRole] = useState<UserRole | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [accounts, setAccounts] = useState<DemoAccount[]>([]);
 
   useEffect(() => {
@@ -32,7 +35,7 @@ export function DemoAccountsSection({
     let active = true;
     // Dimuat dinamis agar kredensial demo tidak masuk bundle production
     // ketika fitur demo dimatikan (default).
-    import('../lib/demoAccounts')
+    import('../data/demoAccounts')
       .then((mod) => {
         if (active) setAccounts(mod.DEMO_ACCOUNTS);
       })
@@ -44,11 +47,13 @@ export function DemoAccountsSection({
 
   if (!DEMO_ACCOUNTS_ENABLED) return null;
 
-  const isBusy = disabled || activeRole !== null;
+  const isBusy = disabled || activeId !== null;
+
+  const roleAccounts = accounts.filter((item) => item.role === currentRole);
 
   const handleQuickLogin = async (account: DemoAccount) => {
     if (isBusy) return;
-    setActiveRole(account.role);
+    setActiveId(account.id);
     onLoadingChange?.(true);
     try {
       const user = await signIn(account.email, account.password, [account.role], {
@@ -64,7 +69,7 @@ export function DemoAccountsSection({
         'error'
       );
     } finally {
-      setActiveRole(null);
+      setActiveId(null);
       onLoadingChange?.(false);
     }
   };
@@ -98,13 +103,49 @@ export function DemoAccountsSection({
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${iconClass}`}
               >
-                {activeRole === role ? <Loader2 className="h-4 w-4 animate-spin" /> : icon}
+                {account && activeId === account.id ? <Loader2 className="h-4 w-4 animate-spin" /> : icon}
               </span>
               {label}
             </button>
           );
         })}
       </div>
+
+      {currentRole && roleAccounts.length > 1 && (
+        <>
+          <h3 id="akun-demo" className="mt-5 text-sm font-bold">
+            Akun demo {getRoleLogin(currentRole).label}
+          </h3>
+          <p className="mt-0.5 text-xs text-on-surface-muted">Klik salah satu untuk langsung masuk.</p>
+          <ul aria-labelledby="akun-demo" className="mt-3 space-y-2">
+            {roleAccounts.map((account) => (
+              <li key={account.id}>
+                <button
+                  type="button"
+                  disabled={isBusy}
+                  onClick={() => handleQuickLogin(account)}
+                  className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-outline-variant bg-surface px-4 py-2.5 text-left transition hover:border-primary hover:bg-mint/60 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">{account.label}</span>
+                    <span className="mt-0.5 block text-xs text-on-surface-muted">
+                      {account.accountName} · {account.areaLabel}
+                    </span>
+                    <span className="block break-all text-xs text-on-surface-muted">
+                      {account.email}
+                    </span>
+                  </span>
+                  {activeId === account.id ? (
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin text-primary" />
+                  ) : (
+                    <LogIn className="h-4 w-4 shrink-0 text-primary" />
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }

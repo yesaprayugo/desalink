@@ -1,5 +1,5 @@
-import type { VercelRequest, VercelResponse } from './_types';
-import { createSupabaseAdmin, getServerEnv } from './_env';
+import type { VercelRequest, VercelResponse } from './_types.js';
+import { createSupabaseAdmin, getServerEnv } from './_env.js';
 
 type AllowedCreateRole = 'admin_desa' | 'petugas' | 'warga';
 

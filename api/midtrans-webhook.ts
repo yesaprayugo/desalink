@@ -1,1 +1,1 @@
-export { default } from './payment-webhook';
+export { default } from './payment-webhook.js';

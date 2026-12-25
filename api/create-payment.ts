@@ -1,5 +1,5 @@
-import type { VercelRequest, VercelResponse } from './_types';
-import { createSupabaseAdmin, createSupabaseUserClient, getServerEnv } from './_env';
+import type { VercelRequest, VercelResponse } from './_types.js';
+import { createSupabaseAdmin, createSupabaseUserClient, getServerEnv } from './_env.js';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

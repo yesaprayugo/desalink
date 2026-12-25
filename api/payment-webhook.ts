@@ -1,8 +1,8 @@
-import type { VercelRequest, VercelResponse } from './_types';
+import type { VercelRequest, VercelResponse } from './_types.js';
 import crypto from 'node:crypto';
-import { createSupabaseAdmin, getServerEnv } from './_env';
-import { recordOnlineSettlement } from './_settlement';
-import { recordVillageSettlement } from './_villageSettlement';
+import { createSupabaseAdmin, getServerEnv } from './_env.js';
+import { recordOnlineSettlement } from './_settlement.js';
+import { recordVillageSettlement } from './_villageSettlement.js';
 
 /**
  * Endpoint Vercel Serverless: POST /api/payment-webhook (dan /api/midtrans-webhook)
